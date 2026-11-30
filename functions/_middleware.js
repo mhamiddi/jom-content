@@ -46,8 +46,9 @@ export async function onRequest(context) {
   const { pathname } = new URL(request.url);
   const hostname = new URL(request.url).hostname;
   // Preserve the existing cross-domain planner iframe; direct analytics visits use the OS owner session.
-  if (['jom-content.com','www.jom-content.com'].includes(hostname) && ['/analytics','/analytics.html'].includes(pathname) && request.method === 'GET' && request.headers.get('Sec-Fetch-Dest') === 'document') {
-    return Response.redirect('https://os.jomdigitalos.my/hub/content-analytics/',302);
+  if (['jom-content.com','www.jom-content.com'].includes(hostname) && request.method === 'GET' && request.headers.get('Sec-Fetch-Dest') === 'document') {
+    const routes = {'/':'/hub/jom-content/', '/index.html':'/hub/jom-content/', '/topics':'/hub/jom-content/topics', '/topics.html':'/hub/jom-content/topics', '/analysis-review':'/hub/jom-content/analysis-review', '/analysis-review.html':'/hub/jom-content/analysis-review', '/analytics':'/hub/content-analytics/', '/analytics.html':'/hub/content-analytics/'};
+    if (routes[pathname]) return Response.redirect('https://os.jomdigitalos.my'+routes[pathname],302);
   }
   const jdSlug = JD_PAGES[pathname];
   if (jdSlug && request.method === 'GET' && env.JD_SHELL !== 'off' && enforced(env) && await authorised(request, env)) {
