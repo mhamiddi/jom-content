@@ -2,7 +2,7 @@ import { authorised, enforced, json, safeEqual } from './_lib/auth.js';
 
 // Open routes: the login flow itself, and CORS preflight.
 const OPEN = new Set(['/api/login', '/api/logout', '/api/session', '/api/password-reset', '/api/health', '/api/os-sso']);
-const HERA_READ_ROUTES = new Set(['/api/threads-search']);
+const HERA_READ_ROUTES = new Set(['/api/threads-search', '/api/threads-read']);
 
 // Jom Digital OS shell: the owner's dashboards share one theme, top bar and right-side menu.
 // Logged-in page loads get the shared assets from the OS host (~/projects/jd-shell on hermes-pc);

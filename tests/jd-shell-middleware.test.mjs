@@ -60,3 +60,19 @@ test('legacy direct analytics navigation redirects to OS, planner iframe remains
   assert.equal(embed.status,200);
  }finally{await mf.dispose();}
 });
+
+test('Hera bearer reaches only its read routes; it is not an owner session elsewhere',async()=>{
+ const {mf,get}=await setup({HERA_THREADS_SEARCH_TOKEN:'hera-fixture',JOM_AUTH_ENFORCED:'1'});
+ try{
+  const hera={Authorization:'Bearer hera-fixture'};
+  for(const path of ['/api/threads-search','/api/threads-read']){
+   const {r}=await get(path,hera);
+   assert.notEqual(r.status,401,path);
+  }
+  for(const path of ['/api/threads-publish','/api/posts','/api/threads-accounts']){
+   const {r}=await get(path,hera);
+   assert.equal(r.status,401,path);
+  }
+  assert.equal((await get('/api/threads-read',{Authorization:'Bearer wrong'})).r.status,401);
+ }finally{await mf.dispose();}
+});
