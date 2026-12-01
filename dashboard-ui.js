@@ -25,44 +25,179 @@ function setSyncStatus(value) {
   el.setAttribute('aria-label',label+'. Klik untuk refresh.');
 }
 
+/* ===== OVERVIEW (redesign 2026-11-27): account pulse, monthly posting rhythm, today and next up. ===== */
+const reduceMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+const STATUS_TONE = {draft:'draft',approved:'plan',scheduled:'plan',publishing:'plan',posted:'done',partial:'warn',failed:'bad',reconciliation_required:'warn',rejected:'muted'};
+function toneOf(post) {
+  const st = statusOf(post);
+  if (st !== 'posted' && st !== 'rejected' && post.date && post.date < todayStr()) return 'late';
+  return STATUS_TONE[st] || 'draft';
+}
+function compactNum(n) {
+  n = Number(n || 0);
+  if (n >= 1e6) return (n / 1e6).toFixed(n >= 1e7 ? 0 : 1).replace(/\.0$/, '') + 'J';
+  if (n >= 1e4) return Math.round(n / 1e3) + 'K';
+  if (n >= 1e3) return (n / 1e3).toFixed(1).replace(/\.0$/, '') + 'K';
+  return String(Math.round(n));
+}
+const countSeen = {};
+function countUp(root) {
+  root.querySelectorAll('[data-count]').forEach(el => {
+    const end = Number(el.dataset.count) || 0, key = el.dataset.countKey || '';
+    if (reduceMotion() || countSeen[key] === end) { el.textContent = fmtNum(end); countSeen[key] = end; return; }
+    countSeen[key] = end;
+    const t0 = performance.now(), dur = 900;
+    const step = now => { const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3); el.textContent = fmtNum(Math.round(end * e)); if (k < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  });
+}
+function sparkline(history) {
+  const pts = (history || []).map(h => +h.value).filter(v => isFinite(v));
+  if (pts.length < 2) return '';
+  const w = 160, h = 44, min = Math.min(...pts), max = Math.max(...pts), span = max - min || 1;
+  const xy = pts.map((v, i) => [i / (pts.length - 1) * w, h - 4 - (v - min) / span * (h - 8)]);
+  const line = xy.map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ');
+  const last = xy[xy.length - 1];
+  return `<svg class="spark" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true" focusable="false"><polygon points="0,${h} ${line} ${w},${h}" class="spark-fill"/><polyline points="${line}" class="spark-line"/><circle cx="${last[0].toFixed(1)}" cy="${last[1].toFixed(1)}" r="3.2" class="spark-dot"/></svg>`;
+}
+function shortDate(ds) { return ds ? parseLocalDate(ds).toLocaleDateString('ms-MY', {day: 'numeric', month: 'short'}) : ''; }
+
 renderWorkspaceIntro = function() {
   const hour = new Date().getHours();
-  const greeting = hour < 12 ? 'Selamat pagi' : hour < 18 ? 'Selamat petang' : 'Selamat malam';
-  const date = new Date().toLocaleDateString('ms-MY',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
-  ui('workspaceIntro').innerHTML = `<div class="workspace-intro"><div class="welcome"><div class="eyebrow">${esc(currentWorkspace().name)} / Content workspace</div><h1>${greeting}. Jom cipta content.</h1><p>Susun idea, siapkan draft, nampak apa yang perlu dibuat.</p></div><div class="date-stamp">${esc(date)}</div></div>`;
+  const greeting = hour < 12 ? 'Selamat pagi' : hour < 15 ? 'Selamat tengah hari' : hour < 19 ? 'Selamat petang' : 'Selamat malam';
+  const date = new Date().toLocaleDateString('ms-MY', {weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'});
+  const posts = scopedPosts(), today = todayStr();
+  const todayOpen = posts.filter(p => p.date === today && isOpen(p)).length;
+  const todayDone = posts.filter(p => p.date === today && isDone(p)).length;
+  const line = todayOpen ? `${todayOpen} post menunggu hari ni${todayDone ? `, ${todayDone} dah keluar` : ''}.` : todayDone ? `${todayDone} post dah keluar hari ni. Kerja bagus.` : 'Takda post dijadualkan hari ni.';
+  ui('workspaceIntro').innerHTML = `<div class="workspace-intro"><div class="welcome"><div class="eyebrow">${esc(currentWorkspace().name)}</div><h1 class="welcome-title">${greeting}, Middi.</h1><p>${esc(line)}</p></div><div class="date-stamp">${esc(date)}</div></div>`;
 };
 
+function renderPulse() {
+  const box = ui('pulsePanel'); if (!box) return;
+  const plat = (ANALYTICS && ANALYTICS.platforms) || null;
+  if (!plat) { box.innerHTML = '<div class="pulse-grid"><div class="pulse-card is-loading"></div><div class="pulse-card is-loading"></div><div class="pulse-card is-loading"></div></div>'; return; }
+  const card = key => {
+    const d = plat[key]; if (!d) return '';
+    const f = d.followers || {}, ch = f.change || {}, m = d.month || {};
+    const up = (ch.delta || 0) >= 0;
+    const trend = m.trend_views_pct;
+    return `<button class="pulse-card pulse-${key}" data-go="analytics" aria-label="${PLATFORM_NAMES[key]}: ${fmtNum(f.latest)} followers. Buka analytics.">
+      <span class="pulse-top"><span class="pulse-logo">${platformLogo(key)}</span><span class="pulse-name"><strong>${PLATFORM_NAMES[key]}</strong><small>@${esc(d.handle || '')}</small></span>${ch.delta != null ? `<span class="delta ${up ? 'up' : 'down'}">${up ? '+' : ''}${fmtNum(ch.delta)}</span>` : ''}</span>
+      <span class="pulse-num" data-count="${+f.latest || 0}" data-count-key="f-${key}">${fmtNum(f.latest)}</span>
+      <span class="pulse-label">followers${ch.since ? ` · naik ${ch.pct}% sejak ${esc(shortDate(ch.since))}` : ''}</span>
+      ${sparkline(f.history)}
+      <span class="pulse-foot"><span><b>${compactNum(m.views)}</b> views 30 hari</span>${trend != null ? `<span class="trend ${trend >= 0 ? 'up' : 'down'}">${trend >= 0 ? '+' : ''}${trend}%</span>` : ''}</span>
+    </button>`;
+  };
+  // Best post of the week across both platforms, by engagement score.
+  const tops = PLATFORMS.flatMap(k => ((plat[k] || {}).top_week || []).map(it => ({...it, platform: k})));
+  tops.sort((a, b) => (b.score || 0) - (a.score || 0) || (b.views || 0) - (a.views || 0));
+  const top = tops[0];
+  const best = top ? `<a class="pulse-card pulse-best" href="${esc(top.url || '#')}" target="_blank" rel="noopener noreferrer" aria-label="Post terbaik minggu ni di ${PLATFORM_NAMES[top.platform]}. Buka post.">
+      <span class="pulse-top"><span class="best-badge"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg>Post terbaik minggu ni</span><span class="pulse-logo small">${platformLogo(top.platform)}</span></span>
+      <span class="best-text">${esc(String(top.text || '').split('\n')[0].slice(0, 140))}</span>
+      <span class="best-stats"><span><b>${compactNum(top.views)}</b> views</span><span><b>${compactNum(top.likes)}</b> likes</span><span><b>${compactNum(top.comments)}</b> komen</span><span><b>${compactNum(top.shares)}</b> kongsi</span></span>
+      <span class="pulse-foot"><span>${esc(shortDate(top.date))}</span><span class="best-open">Buka post ↗</span></span>
+    </a>` : '';
+  box.innerHTML = `<div class="pulse-grid">${card('threads')}${card('tiktok')}${best}</div>`;
+  box.querySelectorAll('[data-go]').forEach(b => b.onclick = () => switchPage(b.dataset.go));
+  countUp(box);
+}
+
+function postingStreak(posts) {
+  const doneDays = new Set(posts.filter(isDone).map(p => p.date).filter(Boolean));
+  let d = todayStr(), n = 0;
+  if (!doneDays.has(d)) d = addDays(d, -1);   // today still in progress
+  while (doneDays.has(d)) { n++; d = addDays(d, -1); }
+  return n;
+}
+
+function renderRhythm(monthPosts) {
+  const {year, month} = state.dashMonth, today = todayStr();
+  const days = new Date(year, month + 1, 0).getDate();
+  const total = monthPosts.length, done = monthPosts.filter(isDone).length;
+  const late = monthPosts.filter(p => toneOf(p) === 'late').length;
+  const pct = total ? Math.round(done / total * 100) : 0;
+  const streak = postingStreak(scopedPosts());
+  const seg = (tone, n, label) => n ? `<span class="seg seg-${tone}" style="flex:${n}" title="${label}: ${n}"></span>` : '';
+  const counts = {done, plan: 0, draft: 0, late, bad: 0, warn: 0};
+  monthPosts.forEach(p => { const t = toneOf(p); if (t !== 'done' && t !== 'late' && counts[t] != null) counts[t]++; });
+  ui('monthProgress').innerHTML = `<div class="rhythm-head">
+      <div class="rhythm-score"><span class="big" data-count="${done}" data-count-key="m-${year}-${month}">${done}</span><span class="of">/ ${total} post dah keluar</span></div>
+      <div class="rhythm-chips">${streak ? `<span class="chip chip-streak"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 2s.9 3.3-1.4 6.1C10.4 10.2 8 11.6 8 15a4 4 0 0 0 8 0c0-1.3-.4-2.4-1-3.3 2.3 1 4 3.4 4 6.3A7 7 0 0 1 5 18c0-6 5-8.2 6.6-11.4.8-1.6 1.9-4.6 1.9-4.6z"/></svg>${streak} hari berturut posting</span>` : ''}<span class="chip">${pct}% siap</span>${late ? `<button class="chip chip-late" id="rhythmLate">${late} terlepas tarikh</button>` : ''}</div>
+    </div>
+    <div class="seg-bar" role="img" aria-label="${done} posted, ${counts.plan} dirancang, ${counts.draft} draft, ${late} terlepas tarikh">${seg('done', done, 'Posted')}${seg('plan', counts.plan, 'Dirancang')}${seg('warn', counts.warn + counts.bad, 'Perlu semak')}${seg('draft', counts.draft, 'Draft')}${seg('late', late, 'Terlepas tarikh')}</div>
+    <div class="seg-legend"><span><i class="lg-done"></i>Posted</span><span><i class="lg-plan"></i>Dirancang</span><span><i class="lg-draft"></i>Draft</span><span><i class="lg-late"></i>Terlepas tarikh</span></div>`;
+  if (ui('rhythmLate')) ui('rhythmLate').onclick = () => filterPlanner('attention');
+  const order = {done: 0, plan: 1, warn: 2, bad: 2, draft: 3, late: 4, muted: 5};
+  let cells = '';
+  for (let d = 1; d <= days; d++) {
+    const key = year + '-' + String(month + 1).padStart(2, '0') + '-' + String(d).padStart(2, '0');
+    const list = monthPosts.filter(p => p.date === key).sort((a, b) => order[toneOf(a)] - order[toneOf(b)]);
+    const dn = list.filter(isDone).length;
+    const wd = parseLocalDate(key).getDay();
+    const label = `${formatDate(key)}: ${list.length} post${list.length ? `, ${dn} posted` : ''}`;
+    cells += `<button class="rb-day${key === today ? ' is-today' : ''}${key > today ? ' is-future' : ''}${wd === 0 || wd === 6 ? ' is-weekend' : ''}${selectedPlannerDate === key ? ' is-selected' : ''}" data-day="${key}" style="--d:${d}" aria-label="${esc(label)}" title="${esc(label)}"><span class="rb-stack">${list.slice(0, 8).map(p => `<i class="t-${toneOf(p)}"></i>`).join('')}${list.length > 8 ? '<em>+' + (list.length - 8) + '</em>' : ''}</span><span class="rb-num">${d}</span></button>`;
+  }
+  const rib = ui('monthRibbon');
+  rib.style.setProperty('--days', days);
+  rib.innerHTML = cells;
+  rib.classList.toggle('animate', !reduceMotion() && rib.dataset.month !== year + '-' + month);
+  rib.dataset.month = year + '-' + month;
+  rib.querySelectorAll('[data-day]').forEach(b => b.onclick = () => { resetPlannerFilters(false); selectedPlannerDate = b.dataset.day; ui('plannerRange').value = 'all'; showPlanner(); renderRhythmSelection(); });
+  countUp(ui('monthProgress'));
+}
+function renderRhythmSelection() { ui('monthRibbon')?.querySelectorAll('[data-day]').forEach(b => b.classList.toggle('is-selected', b.dataset.day === selectedPlannerDate)); }
+
+function miniRow(p) {
+  const st = statusOf(p), m = isDone(p) ? perfFor(p.platform, p.id) : null;
+  return `<button class="mini-row tone-${toneOf(p)}" data-post-id="${esc(p.id)}" style="--pc:${getPillarColor(p.pillar)}"><span class="mini-logo">${platformLogo(p.platform)}</span><span class="mini-copy"><strong>${esc(p.actualTitle || p.title || 'Tanpa tajuk')}</strong><small>${esc(p.time || 'Tiada masa')}${p.date && p.date !== todayStr() ? ' · ' + esc(shortDate(p.date)) : ''}${m && !m.viewsMissing ? ' · ' + compactNum(m.views) + ' views' : ''}</small></span><span class="p-status status-${Object.hasOwn(statusLabels, st) ? st : 'draft'}">${esc(statusLabels[st] || st)}</span></button>`;
+}
 function renderFocus() {
   const posts = scopedPosts(), today = todayStr();
-  const due = posts.filter(p=>p.date===today && isOpen(p));
-  const pending = posts.filter(attentionNeeded);
-  const next = posts.filter(p=>isOpen(p) && p.date>=today).sort((a,b)=>(a.date+(a.time||'')).localeCompare(b.date+(b.time||'')))[0];
-  const days = Array.from({length:7},(_,i)=>{
-    const d = new Date(); d.setDate(d.getDate()+i); const key=localDateStr(d);
-    const count = posts.filter(p=>p.date===key).length;
-    return `<button class="week-day ${i===0?'today':''}" data-day="${key}" aria-label="${esc(formatDate(key))}, ${count} post"><small>${i===0?'Hari ini':esc(d.toLocaleDateString('ms-MY',{weekday:'short'}))}</small><strong>${d.getDate()}</strong><span class="day-dots">${Array.from({length:Math.min(count,3)},()=>'<i></i>').join('')}</span></button>`;
-  }).join('');
-  ui('focusPanel').innerHTML=`<div class="focus-grid"><div class="focus-card"><div class="section-hdr"><h2>Fokus hari ini</h2><span class="live-label">${due.length} belum siap</span></div><div class="week-strip">${days}</div><div class="focus-note"><span class="focus-arrow">↗</span><span>${pending.length?`<strong>${pending.length} post perlukan perhatian.</strong><br>Semak tarikh lepas atau status failed.`:'<strong>Ruang untuk idea seterusnya.</strong><br>Rancang content untuk tujuh hari akan datang.'}</span><button class="text-button" id="focusAction">${pending.length?'Semak post →':'Lihat minggu →'}</button></div></div><div class="focus-card queue-card"><div><div class="eyebrow">Seterusnya dalam perancangan</div><h3>${next?esc(next.title):'Idea yang bagus bermula dengan satu draft.'}</h3><div class="queue-meta">${next?`<span>${esc(PLATFORM_NAMES[next.platform]||next.platform)}</span><span>${esc(statusLabels[statusOf(next)]||statusOf(next))}</span>`:'<span>TikTok + Threads</span>'}</div></div><div class="queue-bottom"><button id="openNextPost">${next?'Sambung edit ↗':'Cipta draft pertama ↗'}</button><span class="queue-date">${next?esc(formatDate(next.date))+' · '+esc(next.time||'Masa belum ditetapkan'):'Simpan idea, bina momentum.'}</span></div></div></div>`;
-  ui('focusPanel').querySelectorAll('[data-day]').forEach(button=>button.onclick=()=>{resetPlannerFilters(false);selectedPlannerDate=button.dataset.day;ui('plannerRange').value='all';showPlanner();});
-  ui('focusAction').onclick=()=>filterPlanner(pending.length?'attention':'week');
-  ui('openNextPost').onclick=()=>next?openModal(next.platform,next.id):newPost();
+  const todays = posts.filter(p => p.date === today && !isRejected(p)).sort((a, b) => String(a.time || '').localeCompare(String(b.time || '')));
+  const next = posts.filter(p => isOpen(p) && p.date > today).sort((a, b) => (a.date + (a.time || '')).localeCompare(b.date + (b.time || ''))).slice(0, 4);
+  const pending = posts.filter(attentionNeeded).length;
+  const emptyToday = `<div class="mini-empty"><strong>Kosong hari ni.</strong><span>Masa yang sesuai untuk tulis draft baru.</span><button class="btn btn-primary btn-sm" data-new="threads">Cipta draft Threads</button></div>`;
+  const emptyNext = `<div class="mini-empty"><strong>Belum ada post akan datang.</strong><span>Isi calendar minggu depan supaya rentak tak putus.</span><button class="btn btn-outline btn-sm" data-new="threads">Rancang post</button></div>`;
+  ui('focusPanel').innerHTML = `<div class="focus-grid">
+    <div class="focus-card"><div class="section-hdr"><div><span class="eyebrow">Hari ini</span><h2>Apa yang keluar hari ni</h2></div><span class="count-pill">${todays.length}</span></div><div class="mini-list">${todays.length ? todays.slice(0, 6).map(miniRow).join('') : emptyToday}</div>${todays.length > 6 ? `<button class="text-button" data-range="today">Lihat semua ${todays.length} post</button>` : ''}</div>
+    <div class="focus-card"><div class="section-hdr"><div><span class="eyebrow">Seterusnya</span><h2>Dalam barisan</h2></div><button class="text-button" data-range="week">7 hari →</button></div><div class="mini-list">${next.length ? next.map(miniRow).join('') : emptyNext}</div>${pending ? `<button class="attention-bar" data-range="attention"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg><span><strong>${pending} post perlu disemak</strong> (semua bulan). Tarikh dah lepas tapi belum posted, atau gagal publish.</span></button>` : ''}</div>
+  </div>`;
+  const box = ui('focusPanel');
+  box.querySelectorAll('[data-post-id]').forEach(b => b.onclick = () => { const p = scopedPosts().find(x => x.id === b.dataset.postId); if (p) openModal(p.platform, p.id); });
+  box.querySelectorAll('[data-new]').forEach(b => b.onclick = () => newPost(b.dataset.new));
+  box.querySelectorAll('[data-range]').forEach(b => b.onclick = () => filterPlanner(b.dataset.range));
+}
+
+let perfKey = '';
+function refreshOverviewPerf() {
+  if (!ANALYTICS) return;
+  const key = ANALYTICS.generated_at + '|' + state.posts.length + '|' + state.posts.reduce((t, p) => (p.updatedAt || '') > t ? p.updatedAt : t, '');
+  if (key === perfKey) return;
+  perfKey = key;
+  PLATFORMS.forEach(p => { PERF[p] = buildPerfMap(p); });
 }
 
 renderDashboard = function() {
-  ui('dashPeriod').textContent=new Date(state.dashMonth.year,state.dashMonth.month,1).toLocaleDateString('ms-MY',{month:'long',year:'numeric'});
-  renderWorkspaceIntro(); renderFocus();
-  const posts=scopedPosts().filter(inSelectedMonth),done=posts.filter(isDone).length;
-  const stats=[
-    {label:'Jumlah content',num:posts.length,sub:'Dalam bulan dipilih',icon:UI_ICONS.doc,status:'all'},
-    {label:'Draft untuk disiapkan',num:posts.filter(p=>statusOf(p)==='draft').length,sub:'Sambung idea yang belum siap',icon:UI_ICONS.edit,status:'draft'},
-    {label:'Dalam perancangan',num:posts.filter(p=>statusOf(p)==='scheduled').length,sub:'Status scheduled dalam planner',icon:UI_ICONS.clock,status:'scheduled',class:'stat-warning'},
-    {label:'Sudah posted',num:done,sub:posts.length?Math.round(done/posts.length*100)+'% daripada content bulan ini':'Belum ada content bulan ini',icon:UI_ICONS.check,status:'posted',class:'stat-success'}
+  ui('dashPeriod').textContent = new Date(state.dashMonth.year, state.dashMonth.month, 1).toLocaleDateString('ms-MY', {month: 'long', year: 'numeric'});
+  refreshOverviewPerf();
+  renderWorkspaceIntro(); renderPulse();
+  const posts = scopedPosts().filter(inSelectedMonth), done = posts.filter(isDone).length;
+  renderRhythm(posts);
+  renderFocus();
+  const stats = [
+    {label: 'Jumlah content', num: posts.length, sub: 'Dalam bulan dipilih', icon: UI_ICONS.doc, status: 'all', tone: 'total'},
+    {label: 'Draft', num: posts.filter(p => statusOf(p) === 'draft').length, sub: 'Idea yang belum siap', icon: UI_ICONS.edit, status: 'draft', tone: 'draft'},
+    {label: 'Scheduled', num: posts.filter(p => statusOf(p) === 'scheduled').length, sub: 'Menunggu masa post', icon: UI_ICONS.clock, status: 'scheduled', tone: 'plan'},
+    {label: 'Posted', num: done, sub: posts.length ? Math.round(done / posts.length * 100) + '% daripada bulan ni' : 'Belum ada content bulan ni', icon: UI_ICONS.check, status: 'posted', tone: 'done'}
   ];
-  ui('dashStats').innerHTML=stats.map(s=>`<button class="card card-stat ${s.class||''}" data-stat="${s.status}"><div class="stat-top"><span class="label">${s.label}</span><span class="stat-icon">${s.icon}</span></div><div class="num">${s.num}</div><div class="sub">${s.sub}</div><div class="stat-track"><span style="width:${posts.length?s.num/posts.length*100:0}%"></span></div></button>`).join('');
-  ui('dashStats').querySelectorAll('[data-stat]').forEach(b=>b.onclick=()=>{resetPlannerFilters(false);ui('plannerStatus').value=b.dataset.stat;showPlanner();});
-  ui('hdrMonthPosts').textContent=posts.length;ui('hdrPosted').textContent=done;
+  ui('dashStats').innerHTML = stats.map(s => `<button class="card card-stat tone-${s.tone}" data-stat="${s.status}" aria-label="${s.label}: ${s.num}. Tapis planner."><span class="stat-top"><span class="label">${s.label}</span><span class="stat-icon">${s.icon}</span></span><span class="num">${s.num}</span><span class="sub">${s.sub}</span></button>`).join('');
+  ui('dashStats').querySelectorAll('[data-stat]').forEach(b => b.onclick = () => { resetPlannerFilters(false); ui('plannerStatus').value = b.dataset.stat; showPlanner(); });
+  ui('hdrMonthPosts').textContent = posts.length; ui('hdrPosted').textContent = done;
   updateNavBadges();
-  if(document.querySelector('.insights-section').open){drawChart('chartPlatform',posts,'platform');drawChart('chartPillar',posts,'pillar');}
+  if (document.querySelector('.insights-section').open) { drawChart('chartPlatform', posts, 'platform'); drawChart('chartPillar', posts, 'pillar'); }
   renderDashTimeline();
 };
 
@@ -86,8 +221,11 @@ function getPlannerPosts() {
   return posts.sort((a,b)=>sort==='title'?String(a.title||'').localeCompare(String(b.title||'')):((a.date||'9999')+(a.time||'')).localeCompare((b.date||'9999')+(b.time||''))*(sort==='desc'?-1:1));
 }
 function plannerCard(post,index,board=false) {
-  const status=statusOf(post), label=statusLabels[status]||status;
-  return `<button class="${board?'board-card':'planner-row'}" data-post-id="${esc(post.id)}" style="--i:${index}" aria-label="Edit ${esc(post.title||'Tanpa tajuk')}"><span class="post-platform-icon ${esc(post.platform)}" title="${esc(PLATFORM_NAMES[post.platform]||post.platform)}">${post.platform==='threads'?'@':UI_ICONS.note}</span><span class="planner-copy"><strong>${esc(post.actualTitle||post.title||'Tanpa tajuk')}</strong><small>${post.actualContent?`<span class="actual-chip" title="Content sebenar dah direkod${post.actualTitle&&post.actualTitle!==post.title?' (tajuk lain daripada cadangan)':''}">${UI_ICONS.check.replace(/width="18" height="18"/,'width="11" height="11"')}Dah post${post.actualTitle&&post.actualTitle!==post.title?' · tajuk lain':''}</span>`:''}<span class="pillar-mini" style="--pillar-color:${getPillarColor(post.pillar)}">${esc(post.pillar||'Tiada pillar')}</span>${post.approved?' · Approved':''}</small></span><span class="planner-date">${post.date?esc(formatDate(post.date))+' '+esc(post.date.slice(0,4)):'Belum bertarikh'}<small>${esc(post.time||'Masa belum ditetapkan')}</small></span>${board?'':`<span class="p-status status-${Object.hasOwn(statusLabels,status)?status:'draft'}">${esc(label)}</span><span class="row-chevron">↗</span>`}</button>`;
+  const status=statusOf(post), label=statusLabels[status]||status, tone=toneOf(post);
+  const m=isDone(post)?perfFor(post.platform,post.id):null;
+  const actual=post.actualContent?`<span class="actual-chip" title="Content sebenar dah direkod${post.actualTitle&&post.actualTitle!==post.title?' (tajuk lain daripada cadangan)':''}">${UI_ICONS.check.replace(/width="18" height="18"/,'width="11" height="11"')}Dah post${post.actualTitle&&post.actualTitle!==post.title?' · tajuk lain':''}</span>`:'';
+  const perf=m&&!m.viewsMissing?`<span class="row-perf"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>${compactNum(m.views)}</span>`:'';
+  return `<button class="${board?'board-card':'planner-row'} tone-${tone}" data-post-id="${esc(post.id)}" style="--i:${index};--pc:${getPillarColor(post.pillar)}" aria-label="Edit ${esc(post.title||'Tanpa tajuk')}"><span class="post-platform-icon ${esc(post.platform)}" title="${esc(PLATFORM_NAMES[post.platform]||post.platform)}">${platformLogo(post.platform)||(post.platform==='threads'?'@':UI_ICONS.note)}</span><span class="planner-copy"><strong>${esc(post.actualTitle||post.title||'Tanpa tajuk')}</strong><small>${actual}<span class="pillar-mini" style="--pillar-color:${getPillarColor(post.pillar)}">${esc(post.pillar||'Tiada pillar')}</span>${post.approved?' · Approved':''}</small></span><span class="planner-date">${(board||ui('plannerSort').value==='title')&&post.date?esc(shortDate(post.date))+(post.time?' · ':''):''}${esc(post.time||(board?'':post.date?'Tiada masa':'Belum bertarikh'))}${board?'':perf}</span>${board?perf:`<span class="p-status status-${Object.hasOwn(statusLabels,status)?status:'draft'}"${tone==='late'?' title="Tarikh dah lepas, belum posted"':''}>${esc(label)}</span>`}</button>`;
 }
 renderDashTimeline = function() {
   if(!ui('plannerPlatform')) return;
@@ -108,7 +246,13 @@ renderDashTimeline = function() {
     if(ui('loadBoard'))ui('loadBoard').onclick=()=>{plannerPage++;renderDashTimeline();};
   }else{
     container.className='planner-list';
-    container.innerHTML=posts.slice((plannerPage-1)*size,plannerPage*size).map((p,i)=>plannerCard(p,i)).join('');
+    // Group the page by date so the list reads like a calendar.
+    let lastDay=null;
+    container.innerHTML=posts.slice((plannerPage-1)*size,plannerPage*size).map((p,i)=>{
+      const day=p.date||'';let head='';
+      if(ui('plannerSort').value!=='title'&&day!==lastDay){lastDay=day;const n=posts.filter(x=>(x.date||'')===day).length,dn=posts.filter(x=>(x.date||'')===day&&isDone(x)).length;
+        head=`<div class="day-head${day===todayStr()?' is-today':''}" role="presentation"><span class="dh-date">${day?`<b>${parseLocalDate(day).getDate()}</b>${esc(parseLocalDate(day).toLocaleDateString('ms-MY',{weekday:'long',month:'short'}))}`:'<b>?</b>Belum bertarikh'}</span>${day===todayStr()?'<span class="dh-today">Hari ini</span>':''}<span class="dh-count">${dn}/${n} posted</span></div>`;}
+      return head+plannerCard(p,i);}).join('');
     ui('plannerPagination').innerHTML=pages>1?`<button class="btn btn-sm btn-outline" id="plannerPrev" ${plannerPage===1?'disabled':''}>← Sebelum</button><span>${plannerPage} / ${pages}</span><button class="btn btn-sm btn-outline" id="plannerNext" ${plannerPage===pages?'disabled':''}>Seterusnya →</button>`:'';
     if(ui('plannerPrev'))ui('plannerPrev').onclick=()=>{plannerPage--;renderDashTimeline();};
     if(ui('plannerNext'))ui('plannerNext').onclick=()=>{plannerPage++;renderDashTimeline();};

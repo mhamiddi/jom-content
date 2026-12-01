@@ -476,7 +476,7 @@ canvas{display:block;max-width:100%}
     #mImgUrl,#mVideoUrl{font-size:12px}
   }
 </style>
-<link rel="stylesheet" href="/dashboard-ui.css?v=20261125">
+<link rel="stylesheet" href="/dashboard-ui.css?v=20261130">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
@@ -666,17 +666,20 @@ canvas{display:block;max-width:100%}
     <!-- DASHBOARD -->
     <div class="tab-content active" id="tab-dashboard">
       <div class="section" id="workspaceIntro"></div>
-      <section class="section" id="focusPanel" aria-label="Fokus hari ini"></section>
-      <div class="section" id="summarySection">
-        <div class="section-hdr"><h2>Prestasi perancangan</h2>
-          <div style="display:flex;align-items:center;gap:6px">
+      <section class="section" id="pulsePanel" aria-label="Prestasi akaun 30 hari"></section>
+      <section class="section" id="summarySection" aria-labelledby="summaryTitle">
+        <div class="section-hdr"><div class="sum-head"><span class="eyebrow">Konsistensi</span><h2 id="summaryTitle">Rentak posting bulan ni</h2></div>
+          <div class="month-nav">
             <button class="btn btn-sm" onclick="dashPrevMonth()" aria-label="Bulan sebelumnya">‹</button>
-            <span class="badge" id="dashPeriod" style="min-width:100px;text-align:center"></span>
+            <span class="badge" id="dashPeriod"></span>
             <button class="btn btn-sm" onclick="dashNextMonth()" aria-label="Bulan seterusnya">›</button>
             <button class="btn btn-sm btn-outline" onclick="goToday()">Bulan ini</button>
           </div></div>
+        <div id="monthProgress"></div>
+        <div id="monthRibbon" class="month-ribbon"></div>
         <div class="card-grid" id="dashStats"></div>
-      </div>
+      </section>
+      <section class="section" id="focusPanel" aria-label="Fokus hari ini"></section>
       <details class="section insights-section">
         <summary>Content mix <span>Platform & pillar</span></summary>
         <div class="section-hdr"><h2>Pengedaran</h2></div>
@@ -3004,6 +3007,6 @@ document.addEventListener('DOMContentLoaded', async () => {
 });
 </script>
 <script src="/threads-approval-ui.js?v=20261105"></script>
-<script src="/dashboard-ui.js?v=20261108c"></script>
+<script src="/dashboard-ui.js?v=20261130"></script>
 </body>
 </html>
