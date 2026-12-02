@@ -132,6 +132,12 @@ export async function onRequest(context) {
     });
   } catch (error) {
     const message = String(error.message || error).replace(/access_token=[^&\s]+/gi, 'access_token=[redacted]').slice(0, 300);
-    return json({ success: false, source: 'threads_api', action, error: message }, 502);
+    // Cloudflare swaps a function's 502 for its own plain-text page, which hides the reason
+    // from Hera. A Meta permission error (code 10) is 403; anything else from the provider is 424.
+    const permission = /\(10\)|does not have permission/i.test(message);
+    const hint = permission && (action === 'profile' || action === 'profile_posts')
+      ? 'Meta app has no threads_profile_discovery access yet (App Review needed); other profiles cannot be read.'
+      : undefined;
+    return json({ success: false, source: 'threads_api', action, error: message, ...(hint ? { hint } : {}) }, permission ? 403 : 424);
   }
 }

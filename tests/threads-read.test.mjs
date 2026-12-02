@@ -64,10 +64,13 @@ test('rejects bad auth, POST, unknown actions and malformed ids', async () => {
   assert.equal((await ask('action=profile&username=a%20b')).status, 400);
 });
 
-test('provider errors come back redacted', async () => {
-  globalThis.fetch = async () => new Response(JSON.stringify({ error: { code: 10, message: 'no permission access_token=thread-token' } }), { status: 403 });
-  const res = await ask('action=mentions');
+test('provider errors come back redacted, permission errors as 403 with a hint', async () => {
+  globalThis.fetch = async () => new Response(JSON.stringify({ error: { code: 10, message: 'Application does not have permission for this action access_token=thread-token' } }), { status: 400 });
+  const res = await ask('action=profile&username=zuck');
   const body = await res.json();
-  assert.equal(res.status, 502);
+  assert.equal(res.status, 403);
+  assert.match(body.hint, /threads_profile_discovery/);
   assert.equal(JSON.stringify(body).includes('thread-token'), false);
+  globalThis.fetch = async () => new Response(JSON.stringify({ error: { code: 1, message: 'boom' } }), { status: 500 });
+  assert.equal((await ask('action=mentions')).status, 424);
 });
