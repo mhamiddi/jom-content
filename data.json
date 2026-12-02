@@ -1,86 +1,86 @@
 {
-  "generated_at": "2026-12-01T01:45:55.158857+00:00",
+  "generated_at": "2026-12-02T01:45:04.547689+00:00",
   "median_weighted_30d": 15,
-  "median_views_30d": 456.5,
+  "median_views_30d": 456.0,
   "weekly": {
     "agentic-ai": {
-      "posts": 71,
-      "inter": 1599,
-      "shares": 232,
-      "views": 67834,
-      "avg_score": 44.7,
-      "avg_inter": 22.5
+      "posts": 65,
+      "inter": 1671,
+      "shares": 248,
+      "views": 71035,
+      "avg_score": 48.2,
+      "avg_inter": 25.7
     },
     "engage": {
-      "posts": 25,
-      "inter": 737,
-      "shares": 72,
-      "views": 25966,
-      "avg_score": 46.7,
-      "avg_inter": 29.5
+      "posts": 29,
+      "inter": 661,
+      "shares": 40,
+      "views": 23524,
+      "avg_score": 43.1,
+      "avg_inter": 22.8
     },
     "google-ads-marketing": {
-      "posts": 9,
-      "inter": 109,
-      "shares": 6,
-      "views": 3973,
-      "avg_score": 33.1,
-      "avg_inter": 12.1
+      "posts": 6,
+      "inter": 94,
+      "shares": 4,
+      "views": 3088,
+      "avg_score": 34.3,
+      "avg_inter": 15.7
     }
   },
   "monthly": {
     "agentic-ai": {
-      "posts": 300,
-      "inter": 12950,
-      "shares": 2442,
-      "views": 404999,
+      "posts": 298,
+      "inter": 12930,
+      "shares": 2471,
+      "views": 407078,
       "avg_score": 52.7,
-      "avg_inter": 43.2
+      "avg_inter": 43.4
     },
     "engage": {
-      "posts": 104,
-      "inter": 2131,
-      "shares": 119,
-      "views": 96512,
-      "avg_score": 45.1,
-      "avg_inter": 20.5
+      "posts": 109,
+      "inter": 2228,
+      "shares": 133,
+      "views": 99594,
+      "avg_score": 44.5,
+      "avg_inter": 20.4
     },
     "google-ads-marketing": {
-      "posts": 45,
-      "inter": 641,
+      "posts": 46,
+      "inter": 642,
       "shares": 39,
-      "views": 28652,
-      "avg_score": 40.5,
-      "avg_inter": 14.2
+      "views": 28850,
+      "avg_score": 39.9,
+      "avg_inter": 14.0
     }
   },
   "pillars": [
     {
       "pillar": "google-ads-marketing",
-      "posts": 45,
+      "posts": 46,
       "pct": 10,
       "target": 20,
       "gap": -10,
-      "avg_score": 40.5,
-      "avg_inter": 14.2
+      "avg_score": 39.9,
+      "avg_inter": 14.0
     },
     {
       "pillar": "agentic-ai",
-      "posts": 300,
-      "pct": 67,
+      "posts": 298,
+      "pct": 66,
       "target": 70,
-      "gap": -3,
+      "gap": -4,
       "avg_score": 52.7,
-      "avg_inter": 43.2
+      "avg_inter": 43.4
     },
     {
       "pillar": "engage",
-      "posts": 104,
-      "pct": 23,
+      "posts": 109,
+      "pct": 24,
       "target": 10,
-      "gap": 13,
-      "avg_score": 45.1,
-      "avg_inter": 20.5
+      "gap": 14,
+      "avg_score": 44.5,
+      "avg_inter": 20.4
     }
   ],
   "pillar_targets": {
@@ -88,8 +88,8 @@
     "google-ads-marketing": 0.2,
     "engage": 0.1
   },
-  "posts_7d": 105,
-  "posts_30d": 449,
+  "posts_7d": 100,
+  "posts_30d": 453,
   "top_7d": [
     {
       "id": 3136,
@@ -97,31 +97,15 @@
       "pillar": "agentic-ai",
       "pillar_source": "label",
       "format": "tutorial-howto",
-      "likes": 210,
-      "comments": 12,
-      "shares": 70,
-      "views": 4592,
+      "likes": 221,
+      "comments": 14,
+      "shares": 77,
+      "views": 4889,
       "metric_source": "threads_api",
-      "collected_at": "2026-11-30T19:01:10+00:00",
+      "collected_at": "2026-12-01T19:01:07+00:00",
       "text": "Aku nak ajar korang cara pasang Hermes. Cara ni sapa2 pun boleh buat.\n\nDari download, pilih model, setup memory dan sambung apps, sampai pindah ke VPS dan sambung Telegram. Swipe.\n\nBila dah selesa, biar ja dia selesaikan setup yang lain.",
-      "weighted": 444,
-      "score": 96.7
-    },
-    {
-      "id": 2988,
-      "published_at": "2026-11-24T15:01:36+0000",
-      "pillar": "engage",
-      "pillar_source": "label",
-      "format": "tutorial-howto",
-      "likes": 147,
-      "comments": 22,
-      "shares": 46,
-      "views": 6798,
-      "metric_source": "threads_api",
-      "collected_at": "2026-11-30T19:01:10+00:00",
-      "text": "Macam mana nak bina Threads engine sendiri?\n\nMeh aku ajar.",
-      "weighted": 329,
-      "score": 95.6
+      "weighted": 480,
+      "score": 97.0
     },
     {
       "id": 3077,
@@ -132,9 +116,9 @@
       "likes": 168,
       "comments": 49,
       "shares": 18,
-      "views": 9056,
+      "views": 9067,
       "metric_source": "threads_api",
-      "collected_at": "2026-11-30T19:01:10+00:00",
+      "collected_at": "2026-12-01T19:01:07+00:00",
       "text": "Sharing dari otai2 cakap ni game paling best untuk first timer main game pokemon.",
       "weighted": 320,
       "score": 95.5
@@ -147,12 +131,12 @@
       "format": "tutorial-howto",
       "likes": 107,
       "comments": 11,
-      "shares": 39,
-      "views": 2721,
+      "shares": 40,
+      "views": 2809,
       "metric_source": "threads_api",
-      "collected_at": "2026-11-30T19:01:10+00:00",
+      "collected_at": "2026-12-01T19:01:07+00:00",
       "text": "Meh aku ajar cara bina Threads engine sendiri guna Hermes.\n\nFlow dia dari pasang Hermes, belajar tone dari content bank, cari topik ikut pillars, sampai analyse dan ulang. Swipe.\n\nSetup senang, train susah. Nak convert sales, output kena refine.",
-      "weighted": 246,
+      "weighted": 249,
       "score": 94.3
     },
     {
@@ -164,12 +148,28 @@
       "likes": 79,
       "comments": 27,
       "shares": 10,
-      "views": 3945,
+      "views": 3958,
       "metric_source": "threads_api",
-      "collected_at": "2026-11-30T19:01:10+00:00",
+      "collected_at": "2026-12-01T19:01:07+00:00",
       "text": "Any business tak tak kisah lah korang solopreneur macam aku,\n\nHermes + ChatGPT Plus dah cukup.",
       "weighted": 163,
       "score": 91.6
+    },
+    {
+      "id": 3193,
+      "published_at": "2026-12-01T05:04:00+0000",
+      "pillar": "engage",
+      "pillar_source": "label",
+      "format": "commentary",
+      "likes": 79,
+      "comments": 16,
+      "shares": 3,
+      "views": 2813,
+      "metric_source": "threads_api",
+      "collected_at": "2026-12-01T19:01:07+00:00",
+      "text": "List orang paling kuat meracun dekat threads \n\n1. @fazlanhassan_ \n2. @wanbl \n3. @syahmirafsan \n4. @m0d0 \n5. @taufiknaaim \n6. @izzat.digital \n7. @zakwan77__ \n\n3-7 tu semua racun Ai. Dua atas tu racun gadget",
+      "weighted": 120,
+      "score": 88.9
     },
     {
       "id": 3148,
@@ -180,9 +180,9 @@
       "likes": 41,
       "comments": 14,
       "shares": 16,
-      "views": 3475,
+      "views": 3503,
       "metric_source": "threads_api",
-      "collected_at": "2026-11-30T19:01:10+00:00",
+      "collected_at": "2026-12-01T19:01:07+00:00",
       "text": "5 cara nak optimise memory Hermes.\n\nRamai complaint Hermes cepat lupa. Selalunya bukan sebab memory dia lemah, tapi sebab semua benda dicampak masuk situ.",
       "weighted": 117,
       "score": 88.6
@@ -196,12 +196,28 @@
       "likes": 57,
       "comments": 10,
       "shares": 12,
-      "views": 3092,
+      "views": 3097,
       "metric_source": "threads_api",
-      "collected_at": "2026-11-30T19:01:10+00:00",
+      "collected_at": "2026-12-01T19:01:07+00:00",
       "text": "Aku handle marketing dari content sampai paid ads sendri.\n\nNi cara aku guna Ai agent untuk buat marketing aku lagi efisien.",
       "weighted": 113,
       "score": 88.3
+    },
+    {
+      "id": 3184,
+      "published_at": "2026-12-01T12:33:32+0000",
+      "pillar": "agentic-ai",
+      "pillar_source": "label",
+      "format": "tutorial-howto",
+      "likes": 54,
+      "comments": 4,
+      "shares": 12,
+      "views": 3071,
+      "metric_source": "threads_api",
+      "collected_at": "2026-12-01T19:01:07+00:00",
+      "text": "Orang selalu cakap \"kena ada workflow dulu baru boleh automate\". Masalahnya ramai tak boleh bayang workflow tu macam mana.\n\nJadi jangan bayang. Suruh Claude lukis dulu.",
+      "weighted": 98,
+      "score": 86.7
     },
     {
       "id": 3061,
@@ -212,9 +228,9 @@
       "likes": 59,
       "comments": 12,
       "shares": 5,
-      "views": 10963,
+      "views": 10982,
       "metric_source": "threads_api",
-      "collected_at": "2026-11-30T19:01:10+00:00",
+      "collected_at": "2026-12-01T19:01:07+00:00",
       "text": "5 benda yang kena ada kalau nak guna Hermes.\n\n1. Host. Nak run dekat MacBook, PC sendiri atau VPS. Kalau nak Hermes function 24/7, host tu kena sentiasa online.\n\n2. LLM. Nak guna model apa sebagai otak dia. Boleh pilih Claude, GPT atau model lain ikut jenis kerja dan budget.\n\n3. Tools. Connect API, MCP, browser dan terminal supaya Hermes boleh execute kerja yang kau bagi.",
       "weighted": 98,
       "score": 86.7
@@ -228,28 +244,12 @@
       "likes": 54,
       "comments": 7,
       "shares": 7,
-      "views": 2578,
+      "views": 2583,
       "metric_source": "threads_api",
-      "collected_at": "2026-11-30T19:01:10+00:00",
+      "collected_at": "2026-12-01T19:01:07+00:00",
       "text": "Baru subs Claude? Cuba siapkan 5 kerja ni.\n\nBuka Claude Code. Ambik bahan kau sendiri, minta dia plan dulu dan siapkan versi kecil yang kau boleh test.",
       "weighted": 89,
       "score": 85.6
-    },
-    {
-      "id": 3139,
-      "published_at": "2026-11-29T06:36:40+0000",
-      "pillar": "google-ads-marketing",
-      "pillar_source": "label",
-      "format": "story-experience",
-      "likes": 63,
-      "comments": 6,
-      "shares": 3,
-      "views": 1608,
-      "metric_source": "threads_api",
-      "collected_at": "2026-11-30T19:01:10+00:00",
-      "text": "Kalau cerita pasal marketing, biasanya bisnes owner fikir dua ni ja.\n1. Content - social media\n2. paid ads - Meta, Tiktok, Google\n\nTapiiii marketing adalah lagi luas dari ni. 2 kat atas tu memang essentials. Selain dari tu antara yang ada dan lagi banyak lagi adalah..",
-      "weighted": 84,
-      "score": 84.8
     }
   ],
   "top_30d": [
@@ -261,12 +261,12 @@
       "format": "commentary",
       "likes": 2072,
       "comments": 78,
-      "shares": 1029,
-      "views": 43253,
+      "shares": 1034,
+      "views": 43356,
       "metric_source": "threads_api",
-      "collected_at": "2026-11-30T19:01:10+00:00",
+      "collected_at": "2026-12-01T19:01:07+00:00",
       "text": "Edit video guna claude code untuk pemula.",
-      "weighted": 5315,
+      "weighted": 5330,
       "score": 99.7
     },
     {
@@ -278,9 +278,9 @@
       "likes": 1059,
       "comments": 87,
       "shares": 363,
-      "views": 43438,
+      "views": 43509,
       "metric_source": "threads_api",
-      "collected_at": "2026-11-30T19:01:10+00:00",
+      "collected_at": "2026-12-01T19:01:07+00:00",
       "text": "Korang tengah explore claude atau chatGPT? Maybe baru subs yang 20usd tu. Cuba buat ni.",
       "weighted": 2322,
       "score": 99.4
@@ -294,12 +294,28 @@
       "likes": 190,
       "comments": 20,
       "shares": 107,
-      "views": 10726,
+      "views": 10748,
       "metric_source": "threads_api",
-      "collected_at": "2026-11-30T19:01:10+00:00",
+      "collected_at": "2026-12-01T19:01:07+00:00",
       "text": "Kalau nak Claude urus content Threads, ni kerja yang kau boleh serahkan.\n\nDalam Threads Engine, aku pecahkan kepada 7 agent.",
       "weighted": 551,
       "score": 97.3
+    },
+    {
+      "id": 3136,
+      "published_at": "2026-11-29T07:29:39+0000",
+      "pillar": "agentic-ai",
+      "pillar_source": "label",
+      "format": "tutorial-howto",
+      "likes": 221,
+      "comments": 14,
+      "shares": 77,
+      "views": 4889,
+      "metric_source": "threads_api",
+      "collected_at": "2026-12-01T19:01:07+00:00",
+      "text": "Aku nak ajar korang cara pasang Hermes. Cara ni sapa2 pun boleh buat.\n\nDari download, pilih model, setup memory dan sambung apps, sampai pindah ke VPS dan sambung Telegram. Swipe.\n\nBila dah selesa, biar ja dia selesaikan setup yang lain.",
+      "weighted": 480,
+      "score": 97.0
     },
     {
       "id": 2963,
@@ -310,9 +326,9 @@
       "likes": 293,
       "comments": 8,
       "shares": 54,
-      "views": 11691,
+      "views": 11744,
       "metric_source": "threads_api",
-      "collected_at": "2026-11-30T19:01:10+00:00",
+      "collected_at": "2026-12-01T19:01:07+00:00",
       "text": "Baru subs Claude Pro tapi tak tahu nak mula dekat mana?\n\nNi 5 tips untuk korang explore Claude dan Claude Code sambil siapkan kerja sebenar.",
       "weighted": 471,
       "score": 96.9
@@ -323,31 +339,15 @@
       "pillar": "agentic-ai",
       "pillar_source": "label",
       "format": "tutorial-howto",
-      "likes": 179,
+      "likes": 180,
       "comments": 59,
       "shares": 50,
-      "views": 6254,
+      "views": 6281,
       "metric_source": "threads_api",
-      "collected_at": "2026-11-30T19:01:10+00:00",
+      "collected_at": "2026-12-01T19:01:07+00:00",
       "text": "Aku nak ajar korang cara pasang Hermes. Cara ni sapa2 pun boleh buat. Easy.\n\n1. Search Hermes Ai Agent, Download Hermes.\n2. Install dalam pc/laptop korang. Tunggu dia siap.\n3. Dah sial, bukak terminal/powershell, type \u201chermes model\u201d.\n4. Pilih Api key yang korang nak.\n\nTips \ud83d\udc49 aku rekomen korang subs ja chatgpt plus RM100 tu. Ambik no 8, Codex Auth > dia akan bagi link > copy paste dekat browser > m",
-      "weighted": 447,
+      "weighted": 448,
       "score": 96.8
-    },
-    {
-      "id": 3136,
-      "published_at": "2026-11-29T07:29:39+0000",
-      "pillar": "agentic-ai",
-      "pillar_source": "label",
-      "format": "tutorial-howto",
-      "likes": 210,
-      "comments": 12,
-      "shares": 70,
-      "views": 4592,
-      "metric_source": "threads_api",
-      "collected_at": "2026-11-30T19:01:10+00:00",
-      "text": "Aku nak ajar korang cara pasang Hermes. Cara ni sapa2 pun boleh buat.\n\nDari download, pilih model, setup memory dan sambung apps, sampai pindah ke VPS dan sambung Telegram. Swipe.\n\nBila dah selesa, biar ja dia selesaikan setup yang lain.",
-      "weighted": 444,
-      "score": 96.7
     },
     {
       "id": 2988,
@@ -358,9 +358,9 @@
       "likes": 147,
       "comments": 22,
       "shares": 46,
-      "views": 6798,
+      "views": 6804,
       "metric_source": "threads_api",
-      "collected_at": "2026-11-30T19:01:10+00:00",
+      "collected_at": "2026-12-01T19:01:07+00:00",
       "text": "Macam mana nak bina Threads engine sendiri?\n\nMeh aku ajar.",
       "weighted": 329,
       "score": 95.6
@@ -376,7 +376,7 @@
       "shares": 2,
       "views": 14409,
       "metric_source": "threads_api",
-      "collected_at": "2026-11-30T19:01:10+00:00",
+      "collected_at": "2026-12-01T19:01:07+00:00",
       "text": "Aku dah decide nak beli Nintendo Switch 2 Zelda edition tu. Racun sikit supaya aku tak ubah fikiran.\n\nSila flex di reply.",
       "weighted": 323,
       "score": 95.6
@@ -390,9 +390,9 @@
       "likes": 168,
       "comments": 49,
       "shares": 18,
-      "views": 9056,
+      "views": 9067,
       "metric_source": "threads_api",
-      "collected_at": "2026-11-30T19:01:10+00:00",
+      "collected_at": "2026-12-01T19:01:07+00:00",
       "text": "Sharing dari otai2 cakap ni game paling best untuk first timer main game pokemon.",
       "weighted": 320,
       "score": 95.5
@@ -406,9 +406,9 @@
       "likes": 182,
       "comments": 12,
       "shares": 22,
-      "views": 6003,
+      "views": 6009,
       "metric_source": "threads_api",
-      "collected_at": "2026-11-30T19:01:10+00:00",
+      "collected_at": "2026-12-01T19:01:07+00:00",
       "text": "Kalau korang boleh buat 5 benda ni, korang BUKAN BEGINNER user Claude Pro.\n\n1. Sambung Api.\n2. Setup webapp/website auto deploy.\n3. Guna github repo utk cari skills custom.\n4. Custom dan simpan skills sendiri.\n5. Boleh setup Ai automation workflow.",
       "weighted": 272,
       "score": 94.8
@@ -418,8 +418,8 @@
     {
       "type": "pillar-mix",
       "title": "Pillar mix vs target 35/35/30",
-      "body": "google-ads-marketing 10% (target 20%) | agentic-ai 67% (target 70%) | engage 23% (target 10%)",
-      "metric": 449
+      "body": "google-ads-marketing 10% (target 20%) | agentic-ai 66% (target 70%) | engage 24% (target 10%)",
+      "metric": 453
     },
     {
       "type": "pillar-under",
@@ -430,20 +430,20 @@
     {
       "type": "pillar-over",
       "title": "Pillar lebih: engage",
-      "body": "engage 23% (target 10%). Kurangkan volume, pindah ke pillar yang kurang.",
-      "metric": 23
+      "body": "engage 24% (target 10%). Kurangkan volume, pindah ke pillar yang kurang.",
+      "metric": 24
     },
     {
       "type": "pillar-fix",
       "title": "Tingkatkan: google-ads-marketing",
-      "body": "google-ads-marketing avg score 40.5 dari 45 posts. Jangan buang pillar ni. Tukar angle: situasi sebenar -> implikasi jelas -> baru benda teknikal. Jangan start dengan jargon.",
-      "metric": 40.5
+      "body": "google-ads-marketing avg score 39.9 dari 46 posts. Jangan buang pillar ni. Tukar angle: situasi sebenar -> implikasi jelas -> baru benda teknikal. Jangan start dengan jargon.",
+      "metric": 39.9
     },
     {
       "type": "top-pillar-week",
-      "title": "Pillar terbaik minggu ni: engage",
-      "body": "engage avg score 46.7 dari 25 posts. Kekalkan bentuk ni.",
-      "metric": 46.7
+      "title": "Pillar terbaik minggu ni: agentic-ai",
+      "body": "agentic-ai avg score 48.2 dari 65 posts. Kekalkan bentuk ni.",
+      "metric": 48.2
     }
   ]
 }
