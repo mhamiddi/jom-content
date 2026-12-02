@@ -63,6 +63,9 @@ export async function onRequest(context) {
     const header = request.headers.get('Authorization') || '';
     if (header.startsWith('Bearer ') && await safeEqual(header.slice(7), env.HERA_THREADS_SEARCH_TOKEN, env.HERA_THREADS_SEARCH_TOKEN)) return context.next();
   }
+  // Hera's publish route checks its own separate token inside the function and is never
+  // reachable with the read token, the owner API token or a dashboard session.
+  if (pathname === '/api/hera-threads-publish') return context.next();
   if (!enforced(env) || await authorised(request, env)) return context.next();
   return json({ success: false, error: 'unauthorized' }, 401);
 }

@@ -76,3 +76,13 @@ test('Hera bearer reaches only its read routes; it is not an owner session elsew
   assert.equal((await get('/api/threads-read',{Authorization:'Bearer wrong'})).r.status,401);
  }finally{await mf.dispose();}
 });
+
+test('Hera publish token opens nothing but its own route; the read token cannot publish',async()=>{
+ const {mf,get}=await setup({HERA_THREADS_SEARCH_TOKEN:'hera-fixture',HERA_THREADS_PUBLISH_TOKEN:'publish-fixture-token-0123456789'});
+ try{
+  const pub={Authorization:'Bearer publish-fixture-token-0123456789'};
+  for(const path of ['/api/posts','/api/threads-publish','/api/threads-read','/api/threads-search','/api/threads-accounts']){
+   assert.equal((await get(path,pub)).r.status,401,path);
+  }
+ }finally{await mf.dispose();}
+});
