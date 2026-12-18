@@ -14,11 +14,11 @@ const PROVIDERS = Object.freeze([
     capabilities: ['text', 'image', 'video', 'carousel'],
   },
   {
-    id: 'zernio',
-    label: 'TikTok + YouTube',
+    id: 'repliz',
+    label: 'TikTok + YouTube (Repliz)',
     accountRoute: '/api/social-publish',
     publishRoute: '/api/social-publish',
-    capabilities: ['video', 'carousel', 'draft', 'publish'],
+    capabilities: ['video', 'carousel', 'draft', 'publish', 'schedule', 'multi-account'],
   },
 ]);
 

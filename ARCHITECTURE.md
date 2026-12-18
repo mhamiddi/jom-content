@@ -95,7 +95,13 @@ shared contracts:
 - `functions/_lib/publications.js` owns canonical per-platform publication
   records while legacy provider-specific fields remain for compatibility.
 - `functions/_lib/provider-registry.js` is the public capability registry for
-  Threads, Meta, and Zernio without exposing credentials.
+  Threads, Meta, and Repliz without exposing credentials.
+- TikTok and YouTube go through Repliz (`functions/_lib/repliz.js`,
+  `/api/social-publish`) since 18 Dec 2026: one Repliz schedule per chosen
+  account, post now or a future time, TikTok inbox drafts, status sync and
+  cancel of pending schedules. Threads stays on the official Threads API and
+  Facebook/Instagram on Meta. `functions/_lib/zernio.js` is kept unused as the
+  backup route.
 - `functions/api/health.js` is a safe public readiness check for deployment
   smoke tests; it reports binding presence, not secret values.
 - Publishing routes keep their provider-specific implementations, but update

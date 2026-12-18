@@ -37,7 +37,7 @@ test('publication records are normalized and deduplicated by target account', ()
 
 test('provider registry exposes only public capabilities', () => {
   const providers = listProviderCapabilities();
-  assert.deepEqual(providers.map((item) => item.id), ['threads', 'meta', 'zernio']);
+  assert.deepEqual(providers.map((item) => item.id), ['threads', 'meta', 'repliz']);
   assert.equal(providers.some((item) => Object.keys(item).some((key) => /token|secret|key/i.test(key))), false);
 });
 

@@ -2068,9 +2068,68 @@ const PUB_PLATFORMS = {
   threads:   {label: 'Threads',   needsMedia: false, group: 'threads'},
   facebook:  {label: 'Facebook',  needsMedia: false, group: 'meta'},
   instagram: {label: 'Instagram', needsMedia: true,  group: 'meta'},
-  tiktok:    {label: 'TikTok',    needsMedia: true,  group: 'zernio'},
-  youtube:   {label: 'YouTube',   needsMedia: true,  group: 'zernio'},
+  tiktok:    {label: 'TikTok',    needsMedia: true,  group: 'repliz'},
+  youtube:   {label: 'YouTube',   needsMedia: true,  group: 'repliz'},
 };
+const REPLIZ_LIVE = ['pending', 'publishing', 'published'];
+const REPLIZ_STATUS_LABEL = {pending: 'dijadualkan', publishing: 'tengah diproses', published: 'dah keluar', failed: 'gagal', reconciliation_required: 'perlu semak di Repliz'};
+function replizItems(p) {
+  return (p.socialPublications || []).filter(x => x.provider === 'repliz');
+}
+function replizBusyAccounts(p) {
+  return new Set(replizItems(p).filter(x => x.accountId && REPLIZ_LIVE.includes(x.status)).map(x => x.accountId));
+}
+function mytLocalValue(date, time) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date || '')) return '';
+  return date + 'T' + (/^\d{2}:\d{2}$/.test(time || '') ? time : '09:00');
+}
+function mytIso(localValue) {
+  return /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(localValue || '') ? localValue + ':00+08:00' : '';
+}
+function mytLabel(iso) {
+  const t = Date.parse(iso || '');
+  if (!Number.isFinite(t)) return '';
+  const s = new Date(t + 8 * 3600 * 1000).toISOString();
+  return s.slice(8, 10) + '/' + s.slice(5, 7) + ' ' + s.slice(11, 16) + ' MYT';
+}
+function replizStatusHtml(p) {
+  const items = replizItems(p);
+  if (!items.length) return '';
+  const open = items.some(x => x.status === 'pending' || x.status === 'publishing' || x.status === 'reconciliation_required');
+  const rows = items.map(x => {
+    const label = (PUB_PLATFORMS[x.target]?.label || x.target) + (x.accountUsername ? ' @' + x.accountUsername.replace(/^@/, '') : '');
+    const when = x.scheduleAt ? ' &middot; ' + esc(mytLabel(x.scheduleAt)) : '';
+    const link = x.url ? ` &middot; <a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">buka</a>` : '';
+    const err = x.error ? ` <span class="account-help">(${esc(x.error)})</span>` : '';
+    const cancel = x.status === 'pending' && x.accountId ? ` <button class="btn btn-outline btn-sm" data-id="${esc(p.id)}" data-account-id="${esc(x.accountId)}" data-label="${esc(label)}" onclick="askReplizCancel(this.dataset.id,this.dataset.accountId,this.dataset.label)">Batal jadual</button>` : '';
+    return `<div>${esc(label)}: <strong>${esc(REPLIZ_STATUS_LABEL[x.status] || x.status)}</strong>${when}${link}${err}${cancel}</div>`;
+  }).join('');
+  const sync = open ? `<div class="detail-actions"><button class="btn btn-outline btn-sm" data-id="${esc(p.id)}" onclick="replizSync(this.dataset.id)">Semak status</button></div>` : '';
+  return `<div style="margin:0 0 10px;padding-bottom:8px;border-bottom:1px solid var(--border,#e5e7eb)"><span class="account-help">Repliz (TikTok/YouTube):</span>${rows}${sync}</div>`;
+}
+async function replizSync(id, quiet = false) {
+  try {
+    const res = await postJson('/api/social-publish?action=sync&id=' + encodeURIComponent(id), {}, 60000);
+    if (!res.success && !quiet) showToast('Semak status gagal: ' + (res.message || res.error || ''), 'error');
+  } catch (e) {
+    if (!quiet) showToast('Semak status gagal.', 'error');
+  }
+  await apiFetchAll();
+  return initPlatformBox(id, {synced: true});
+}
+function askReplizCancel(id, accountId, label) {
+  pubAllSet(id, `<strong>Batal jadual ${esc(label)}?</strong><br>Jadual dipadam dari Repliz. Post lain tak terjejas.
+    <div class="detail-actions"><button class="btn btn-primary btn-sm" data-id="${esc(id)}" data-account-id="${esc(accountId)}" onclick="doReplizCancel(this.dataset.id,this.dataset.accountId)">Ya, batal jadual</button><button class="btn btn-outline btn-sm" data-id="${esc(id)}" onclick="initPlatformBox(this.dataset.id,{synced:true})">Tak jadi</button></div>`);
+}
+async function doReplizCancel(id, accountId) {
+  pubAllSet(id, '<strong>Tengah batalkan…</strong>');
+  let res = {};
+  try { res = await postJson('/api/social-publish?action=cancel&id=' + encodeURIComponent(id), {accountId}, 60000); } catch (e) { res = {message: 'Sambungan terputus.'}; }
+  if (res.success) showToast('Jadual dibatalkan.', 'success');
+  else showToast('Tak dapat batal: ' + (res.message || res.error || ''), 'error');
+  await apiFetchAll();
+  return initPlatformBox(id, {synced: true});
+}
 function pubAllBox(id) {
   const b = document.getElementById('pubAllBox');
   return b && b.dataset.id === id ? b : null;
@@ -2084,14 +2143,15 @@ function pubAllSet(id, html, cls) {
 function publishedTargets(p) {
   const done = [];
   (p.metaPublications || []).forEach(x => done.push(x.target));
-  (p.socialPublications || []).forEach(x => done.push(x.target));
+  // Repliz records are per account (see replizBusyAccounts); legacy Zernio records block the platform.
+  (p.socialPublications || []).forEach(x => { if (x.provider !== 'repliz' && !x.accountId) done.push(x.target); });
   if (Array.isArray(p.publishedAccounts) && p.publishedAccounts.length) done.push('threads');
   return done;
 }
 function publishedLinks(p) {
   const links = [];
   (p.metaPublications || []).forEach(x => { if (x.url) links.push(`<a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${PUB_PLATFORMS[x.target]?.label || x.target}</a>`); });
-  (p.socialPublications || []).forEach(x => { if (x.url) links.push(`<a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${PUB_PLATFORMS[x.target]?.label || x.target}</a>`); });
+  (p.socialPublications || []).forEach(x => { if (x.url) links.push(`<a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${PUB_PLATFORMS[x.target]?.label || x.target}${x.accountUsername ? ' @' + esc(x.accountUsername.replace(/^@/, '')) : ''}</a>`); });
   (p.publishedAccounts || []).forEach(x => { const u = (x.urls || []).filter(Boolean)[0]; if (u) links.push(`<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">Threads</a>`); });
   return links.join(' &middot; ');
 }
@@ -2102,9 +2162,13 @@ async function postJson(url, body, timeout = 240000) {
   });
   return r.json().catch(() => ({success: false, message: 'Jawapan server tak sah (HTTP ' + r.status + ').'}));
 }
-async function initPlatformBox(id) {
+async function initPlatformBox(id, opts = {}) {
   const p = state.posts.find(x => x.id === id);
   if (!p) return;
+  // Pull fresh Repliz status once per open when a schedule is still open.
+  if (!opts.synced && JomAuth.mode() === 'server' && replizItems(p).some(x => x.status === 'pending' || x.status === 'publishing')) {
+    return replizSync(id, true);
+  }
   if (JomAuth.mode() !== 'server') return pubAllSet(id, '<strong>Butang post dimatikan.</strong> Butang ni hanya hidup selepas kunci API Cloudflare aktif.');
   const [rm, rs, rt, rc] = await Promise.allSettled([
     fetch('/api/meta-publish', {cache: 'no-store'}).then(r => r.json()),
@@ -2124,19 +2188,29 @@ async function initPlatformBox(id) {
     accounts.push({platform: 'facebook', username: meta.pageName || 'Facebook Page'});
     if (meta.igUsername) accounts.push({platform: 'instagram', username: meta.igUsername});
   }
-  (social && social.accounts ? social.accounts : []).forEach(a => accounts.push({platform: a.platform, username: a.username}));
-  if (!accounts.length) return pubAllSet(id, '<strong>Tiada akaun social disambung.</strong> Semak Connected accounts.');
+  (social && social.accounts ? social.accounts : []).forEach(a => accounts.push({platform: a.platform, username: String(a.username || '').replace(/^@/, ''), accountId: a.id}));
+  const replizHtml = replizStatusHtml(p);
+  if (!accounts.length) return pubAllSet(id, replizHtml + '<strong>Tiada akaun social disambung.</strong> Semak Connected accounts.');
   const done = publishedTargets(p);
-  const available = accounts.filter(a => !done.includes(a.platform));
+  const busy = replizBusyAccounts(p);
+  const available = accounts.filter(a => !done.includes(a.platform) && !(a.accountId && busy.has(a.accountId)));
   if (!available.length) {
-    return pubAllSet(id, `<strong>Dah diposkan ke semua akaun yang disambung.</strong> ${publishedLinks(p)}`, 'ok');
+    return pubAllSet(id, `${replizHtml}<strong>Dah diposkan atau dijadualkan ke semua akaun yang disambung.</strong> ${publishedLinks(p)}`, 'ok');
   }
   const mediaUrl = p.mediaUrl || '';
   const kind = p.mediaType || (mediaUrl ? 'video' : 'text');
   CAROUSEL_CACHE[id] = CAROUSEL_CACHE[id] || { slides: [], images: [] };
-  const boxes = available.map(a => `<label style="display:inline-flex;gap:6px;align-items:center;margin-right:14px"><input type="checkbox" class="pubAllTarget" value="${esc(a.platform)}" checked> ${PUB_PLATFORMS[a.platform]?.label || a.platform} <span class="account-help">${a.platform === 'facebook' ? '' : '@'}${esc(a.username)}</span></label>`).join('');
+  // Several TikTok accounts exist: tick only the first per platform by default, the rest are opt-in.
+  const firstOf = {};
+  const boxes = available.map(a => {
+    const checked = a.accountId ? (firstOf[a.platform] ? '' : (firstOf[a.platform] = 'checked')) : 'checked';
+    return `<label style="display:inline-flex;gap:6px;align-items:center;margin-right:14px"><input type="checkbox" class="pubAllTarget" value="${esc(a.platform)}" data-account-id="${esc(a.accountId || '')}" data-username="${esc(a.username)}" ${checked}> ${PUB_PLATFORMS[a.platform]?.label || a.platform} <span class="account-help">${a.platform === 'facebook' ? '' : '@'}${esc(a.username)}</span></label>`;
+  }).join('');
   const needsTitle = available.some(a => a.platform === 'youtube');
-  pubAllSet(id, `<strong>Post ke ${available.map(a => (PUB_PLATFORMS[a.platform]?.label || a.platform)).join(' + ')}</strong>
+  const hasRepliz = available.some(a => a.accountId);
+  const hasTiktok = available.some(a => a.platform === 'tiktok' && a.accountId);
+  const defaultWhen = mytLocalValue(p.date, p.time);
+  pubAllSet(id, `${replizHtml}<strong>Post ke ${available.map(a => (PUB_PLATFORMS[a.platform]?.label || a.platform)).join(' + ')}</strong>
     <div style="margin:8px 0"><span class="account-help">URL media (https, wajib untuk Instagram, TikTok dan YouTube):</span>
     <input type="url" id="pubAllMediaUrl" value="${esc(mediaUrl)}" placeholder="https://media.jom-content.com/…mp4" style="width:100%;margin-top:4px"></div>
     <div style="margin:8px 0"><span class="account-help">Atau upload ke R2 (max 90MB):</span>
@@ -2148,7 +2222,8 @@ async function initPlatformBox(id) {
     <div style="margin:8px 0"><span class="account-help">${p.platform === 'tiktok' ? 'Caption post (bukan skrip)' : 'Caption'} yang akan keluar:</span>
       ${publishCaptionOf(p) ? `<div class="preview-caption" style="margin:4px 0 0;max-height:140px;overflow:auto">${esc(publishCaptionOf(p))}</div>` : '<div class="account-help" style="margin-top:4px;color:var(--danger,#dc2626)">Caption post belum diisi. Tekan Edit post dan isi "Caption post" dulu.</div>'}</div>
     <div style="margin:8px 0">${boxes}</div>
-    <div class="detail-actions"><button class="btn btn-primary btn-sm" data-id="${esc(id)}" onclick="askPlatformPublish(this.dataset.id,'publish')">Post sekarang</button><button class="btn btn-outline btn-sm" data-id="${esc(id)}" onclick="askPlatformPublish(this.dataset.id,'draft')">Draft TikTok/YouTube</button></div>`);
+    ${hasRepliz ? `<div style="margin:8px 0"><span class="account-help">Jadual TikTok/YouTube (waktu Malaysia, melalui Repliz):</span><input type="datetime-local" id="pubAllScheduleAt" value="${esc(defaultWhen)}" style="display:block;margin-top:4px;max-width:100%"></div>` : ''}
+    <div class="detail-actions"><button class="btn btn-primary btn-sm" data-id="${esc(id)}" onclick="askPlatformPublish(this.dataset.id,'publish')">Post sekarang</button>${hasRepliz ? `<button class="btn btn-outline btn-sm" data-id="${esc(id)}" onclick="askPlatformPublish(this.dataset.id,'schedule')">Jadualkan TikTok/YouTube</button>` : ''}${hasTiktok ? `<button class="btn btn-outline btn-sm" data-id="${esc(id)}" onclick="askPlatformPublish(this.dataset.id,'draft')">Draft TikTok</button>` : ''}</div>`);
   renderCarouselPanel(id);
   carouselModeChanged(id);
 }
@@ -2180,7 +2255,24 @@ async function uploadMetaFile(input, targetId) {
 function askPlatformPublish(id, mode) {
   const p = state.posts.find(x => x.id === id);
   if (!p) return;
-  let targets = [...document.querySelectorAll('.pubAllTarget:checked')].map(x => x.value);
+  let picked = [...document.querySelectorAll('.pubAllTarget:checked')].map(x => ({platform: x.value, accountId: x.dataset.accountId || '', username: x.dataset.username || ''}));
+  if (mode === 'draft') {
+    picked = picked.filter(x => x.platform === 'tiktok');
+    if (!picked.length) return showToast('Draft hanya untuk TikTok. Tick akaun TikTok.', 'error');
+  }
+  if (mode === 'schedule') {
+    if (picked.some(x => !x.accountId)) return showToast('Jadual hanya untuk TikTok/YouTube. Untick Threads, Facebook dan Instagram.', 'error');
+    if (!picked.length) return showToast('Tick akaun TikTok atau YouTube untuk dijadualkan.', 'error');
+  }
+  let targets = [...new Set(picked.map(x => x.platform))];
+  const replizAccounts = picked.filter(x => x.accountId).map(x => ({platform: x.platform, accountId: x.accountId}));
+  const replizNames = picked.filter(x => x.accountId).map(x => (PUB_PLATFORMS[x.platform]?.label || x.platform) + ' @' + x.username);
+  const scheduleAt = mode === 'schedule' ? mytIso(document.getElementById('pubAllScheduleAt')?.value || '') : '';
+  if (mode === 'schedule') {
+    const at = Date.parse(scheduleAt);
+    if (!Number.isFinite(at)) return showToast('Pilih tarikh dan masa jadual.', 'error');
+    if (at < Date.now() + 2 * 60000) return showToast('Masa jadual mesti sekurang-kurangnya 2 minit dari sekarang.', 'error');
+  }
   const mediaUrl = (document.getElementById('pubAllMediaUrl')?.value || '').trim();
   const mediaType = document.getElementById('pubAllMediaType')?.value || 'video';
   const title = (document.getElementById('pubAllTitle')?.value || '').trim();
@@ -2189,10 +2281,6 @@ function askPlatformPublish(id, mode) {
     : [];
   if (!targets.length) return showToast('Pilih sekurang-kurangnya satu platform.', 'error');
   if (!publishCaptionOf(p)) return showToast('Isi "Caption post" dulu (Edit post). Skrip tak dihantar sebagai caption.', 'error');
-  if (mode === 'draft') {
-    targets = targets.filter(t => t === 'tiktok' || t === 'youtube');
-    if (!targets.length) return showToast('Draft hanya untuk TikTok dan YouTube.', 'error');
-  }
   if (mediaType === 'carousel') {
     if (carouselImages.length < 2) return showToast('Carousel perlukan sekurang-kurangnya 2 slide. Tekan Generate carousel dulu.', 'error');
     if (targets.includes('youtube')) return showToast('YouTube tak terima carousel. Untick YouTube.', 'error');
@@ -2200,11 +2288,15 @@ function askPlatformPublish(id, mode) {
   const mediaRequired = targets.filter(t => PUB_PLATFORMS[t]?.needsMedia && mediaType === 'text');
   if (mediaRequired.length) return showToast(PUB_PLATFORMS[mediaRequired[0]].label + ' tak terima post teks sahaja.', 'error');
   if (mediaType !== 'text' && !mediaUrl && targets.some(t => PUB_PLATFORMS[t]?.needsMedia)) return showToast('Platform yang dipilih perlukan URL media.', 'error');
-  if (mode === 'publish' && targets.includes('youtube') && !title) return showToast('YouTube perlukan tajuk.', 'error');
-  const verb = mode === 'draft' ? 'Simpan draft di' : 'Post ke';
-  pubAllSet(id, `<strong>${verb} ${targets.map(t => PUB_PLATFORMS[t].label).join(' + ')}?</strong><br>${mode === 'draft' ? 'Draft tak keluar di platform. Boleh publish kemudian dari Zernio.' : 'Terus keluar dan tak boleh di-undo dari sini.'}
+  if (targets.includes('youtube') && !title) return showToast('YouTube perlukan tajuk.', 'error');
+  const verb = mode === 'draft' ? 'Hantar draft ke inbox' : mode === 'schedule' ? 'Jadualkan ' + mytLabel(scheduleAt) + ' ke' : 'Post ke';
+  const names = targets.filter(t => !PUB_PLATFORMS[t] || PUB_PLATFORMS[t].group !== 'repliz').map(t => PUB_PLATFORMS[t].label).concat(replizNames);
+  const explain = mode === 'draft' ? 'Draft masuk inbox TikTok, tak keluar di platform sampai kau post dari app TikTok.'
+    : mode === 'schedule' ? 'Repliz akan post pada masa tu. Boleh batal dari sini selagi belum diproses.'
+    : 'Terus keluar dan tak boleh di-undo dari sini.' + (replizNames.length ? ' TikTok/YouTube melalui Repliz, biasanya keluar dalam beberapa minit.' : '');
+  pubAllSet(id, `<strong>${esc(verb)} ${esc(names.join(' + '))}?</strong><br>${explain}
     ${targets.includes('threads') ? `<div>Approve Threads @${esc(THREADS_PLATFORM_ACCOUNT?.username || '')}<br>Caption: ${esc(publishCaptionOf(p))}<br>Media: ${esc(mediaType === 'carousel' ? carouselImages.join(' | ') : mediaType === 'text' ? 'Teks sahaja' : mediaType + ' ' + mediaUrl)}</div>` : ''}
-    <div class="detail-actions"><button class="btn btn-primary btn-sm" data-id="${esc(id)}" onclick='doPlatformPublish(this.dataset.id, ${JSON.stringify(targets)}, ${JSON.stringify(mediaUrl)}, ${JSON.stringify(mediaType)}, ${JSON.stringify(title)}, ${JSON.stringify(mode)}, ${JSON.stringify(carouselImages)})'>Approve &amp; teruskan</button><button class="btn btn-outline btn-sm" data-id="${esc(id)}" onclick="initPlatformBox(this.dataset.id)">Batal</button></div>`);
+    <div class="detail-actions"><button class="btn btn-primary btn-sm" data-id="${esc(id)}" onclick='doPlatformPublish(this.dataset.id, ${JSON.stringify(targets)}, ${JSON.stringify(mediaUrl)}, ${JSON.stringify(mediaType)}, ${JSON.stringify(title)}, ${JSON.stringify(mode)}, ${JSON.stringify(carouselImages)}, ${JSON.stringify(replizAccounts)}, ${JSON.stringify(scheduleAt)})'>Approve &amp; teruskan</button><button class="btn btn-outline btn-sm" data-id="${esc(id)}" onclick="initPlatformBox(this.dataset.id)">Batal</button></div>`);
 }
 async function finishPlatformInstagram(id, containerId) {
   if (!containerId) return initPlatformBox(id);
@@ -2221,7 +2313,7 @@ async function finishPlatformInstagram(id, containerId) {
     pubAllSet(id, '<strong>Tak dapat siapkan Instagram.</strong> Semak Instagram dulu sebelum ulang.', 'err');
   }
 }
-async function doPlatformPublish(id, targets, mediaUrl, mediaType, title, mode, carouselImages = []) {
+async function doPlatformPublish(id, targets, mediaUrl, mediaType, title, mode, carouselImages = [], replizAccounts = [], scheduleAt = '') {
   const p = state.posts.find(x => x.id === id);
   if (!p) return;
   pubAllSet(id, '<strong>Tengah hantar…</strong> Jangan tutup tab ni.');
@@ -2245,10 +2337,17 @@ async function doPlatformPublish(id, targets, mediaUrl, mediaType, title, mode, 
 
   if (zt.length) {
     jobs.push(postJson('/api/social-publish?id=' + encodeURIComponent(id), {
-      caption: publishCaptionOf(p), targets: zt, mediaUrl, mediaType, title, mode, ...carouselBody
+      caption: publishCaptionOf(p), accounts: replizAccounts.filter(a => zt.includes(a.platform)), mediaUrl, mediaType, title, mode, scheduleAt, ...carouselBody
     }).then(res => {
-      if (res.success) {
-        (res.results || []).forEach(x => out.push({target: x.target, ok: true, url: x.url, note: mode === 'draft' ? 'draft' : (x.status || '')}));
+      if (Array.isArray(res.results) && res.results.length) {
+        res.results.forEach(x => out.push({
+          target: (PUB_PLATFORMS[x.target]?.label || x.target) + (x.accountUsername ? ' @' + String(x.accountUsername).replace(/^@/, '') : ''),
+          ok: Boolean(x.ok),
+          message: x.error,
+          doneText: mode === 'draft' ? 'draft dihantar ke inbox TikTok' : mode === 'schedule' ? 'dijadualkan ' + mytLabel(x.scheduleAt) : 'dihantar ke Repliz, keluar dalam beberapa minit',
+        }));
+      } else if (res.success) {
+        out.push({target: zt.map(t => PUB_PLATFORMS[t].label).join(' + '), ok: true});
       } else {
         out.push({target: zt.map(t => PUB_PLATFORMS[t].label).join(' + '), ok: false, message: res.message || res.error});
       }
@@ -2279,14 +2378,14 @@ async function doPlatformPublish(id, targets, mediaUrl, mediaType, title, mode, 
   const bad = out.filter(x => !x.ok);
   const lines = out.map(x => {
     const label = PUB_PLATFORMS[x.target]?.label || x.target;
-    if (x.ok) return `<div>${esc(label)}: <strong>${mode === 'draft' ? 'draft disimpan' : 'dah keluar'}</strong>${x.note ? ' (' + esc(x.note) + ')' : ''}${x.url ? ` &middot; <a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">buka</a>` : ''}</div>`;
+    if (x.ok) return `<div>${esc(label)}: <strong>${esc(x.doneText || (mode === 'draft' ? 'draft disimpan' : 'dah keluar'))}</strong>${x.note ? ' (' + esc(x.note) + ')' : ''}${x.url ? ` &middot; <a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">buka</a>` : ''}</div>`;
     return `<div>${esc(label)}: <span style="color:var(--danger,#dc2626)">gagal</span>${x.message ? ' — ' + esc(x.message) : ''}</div>`;
   }).join('');
   const cls = bad.length ? (ok.length ? '' : 'err') : 'ok';
   const finish = pendingContainer ? `<div class="detail-actions"><button class="btn btn-primary btn-sm" data-id="${esc(id)}" data-container="${esc(pendingContainer)}" onclick="finishPlatformInstagram(this.dataset.id,this.dataset.container)">Siapkan Instagram</button></div>` : '';
   pubAllSet(id, `<strong>${ok.length ? 'Selesai' : 'Tak jadi'}.</strong>${lines}${finish}
     ${bad.length ? `<div class="detail-actions"><button class="btn btn-outline btn-sm" data-id="${esc(id)}" onclick="initPlatformBox(this.dataset.id)">Cuba lagi</button></div>` : ''}`, cls);
-  if (ok.length) { showToast(mode === 'draft' ? 'Draft disimpan.' : 'Post dah dihantar.', 'success'); apiFetchAll(); }
+  if (ok.length) { showToast(mode === 'draft' ? 'Draft disimpan.' : mode === 'schedule' ? 'Post dah dijadualkan.' : 'Post dah dihantar.', 'success'); apiFetchAll(); }
 }
 
 /* ===== CAROUSEL GENERATION (GPT Image) ===== */
