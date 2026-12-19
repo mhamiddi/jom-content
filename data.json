@@ -1,86 +1,86 @@
 {
-  "generated_at": "2026-12-18T01:45:56.709843+00:00",
+  "generated_at": "2026-12-19T01:46:05.363305+00:00",
   "median_weighted_30d": 9.0,
-  "median_views_30d": 297,
+  "median_views_30d": 290.0,
   "weekly": {
     "agentic-ai": {
-      "posts": 113,
-      "inter": 801,
-      "shares": 65,
-      "views": 37343,
-      "avg_score": 37.7,
-      "avg_inter": 7.1
-    },
-    "engage": {
-      "posts": 73,
-      "inter": 721,
-      "shares": 52,
-      "views": 31111,
-      "avg_score": 42.2,
-      "avg_inter": 9.9
+      "posts": 98,
+      "inter": 609,
+      "shares": 59,
+      "views": 33535,
+      "avg_score": 36.5,
+      "avg_inter": 6.2
     },
     "google-ads-marketing": {
-      "posts": 26,
-      "inter": 294,
-      "shares": 43,
-      "views": 8436,
-      "avg_score": 46.7,
-      "avg_inter": 11.3
+      "posts": 28,
+      "inter": 272,
+      "shares": 49,
+      "views": 9017,
+      "avg_score": 42.4,
+      "avg_inter": 9.7
+    },
+    "engage": {
+      "posts": 72,
+      "inter": 521,
+      "shares": 31,
+      "views": 25831,
+      "avg_score": 38.8,
+      "avg_inter": 7.2
     }
   },
   "monthly": {
     "agentic-ai": {
-      "posts": 386,
-      "inter": 8686,
-      "shares": 1157,
-      "views": 364572,
-      "avg_score": 49.2,
-      "avg_inter": 22.5
-    },
-    "engage": {
-      "posts": 188,
-      "inter": 2587,
-      "shares": 177,
-      "views": 107228,
-      "avg_score": 45.9,
-      "avg_inter": 13.8
+      "posts": 381,
+      "inter": 8394,
+      "shares": 1138,
+      "views": 357288,
+      "avg_score": 48.4,
+      "avg_inter": 22.0
     },
     "google-ads-marketing": {
-      "posts": 62,
-      "inter": 820,
-      "shares": 71,
-      "views": 27289,
-      "avg_score": 47.1,
-      "avg_inter": 13.2
+      "posts": 65,
+      "inter": 774,
+      "shares": 79,
+      "views": 27839,
+      "avg_score": 44.7,
+      "avg_inter": 11.9
+    },
+    "engage": {
+      "posts": 192,
+      "inter": 2587,
+      "shares": 176,
+      "views": 108404,
+      "avg_score": 45.6,
+      "avg_inter": 13.5
     }
   },
   "pillars": [
     {
       "pillar": "google-ads-marketing",
-      "posts": 62,
+      "posts": 65,
       "pct": 10,
       "target": 20,
       "gap": -10,
-      "avg_score": 47.1,
-      "avg_inter": 13.2
+      "avg_score": 44.7,
+      "avg_inter": 11.9
     },
     {
       "pillar": "agentic-ai",
-      "posts": 386,
-      "pct": 61,
+      "posts": 381,
+      "pct": 60,
       "target": 70,
-      "gap": -9,
-      "avg_score": 49.2,
-      "avg_inter": 22.5
+      "gap": -10,
+      "avg_score": 48.4,
+      "avg_inter": 22.0
     },
     {
       "pillar": "engage",
-      "posts": 188,
+      "posts": 192,
       "pct": 30,
       "target": 10,
       "gap": 20,
-      "avg_score": 45.9,
-      "avg_inter": 13.8
+      "avg_score": 45.6,
+      "avg_inter": 13.5
     }
   ],
   "pillar_targets": {
@@ -88,8 +88,8 @@
     "google-ads-marketing": 0.2,
     "engage": 0.1
   },
-  "posts_7d": 212,
-  "posts_30d": 636,
+  "posts_7d": 198,
+  "posts_30d": 638,
   "top_7d": [
     {
       "id": 3522,
@@ -100,9 +100,9 @@
       "likes": 62,
       "comments": 28,
       "shares": 18,
-      "views": 2015,
+      "views": 2021,
       "metric_source": "threads_api",
-      "collected_at": "2026-12-17T19:01:09+00:00",
+      "collected_at": "2026-12-18T19:01:20+00:00",
       "text": "Ni contoh website yang Hermes buat. Ofkos dia boleh buat mcm ni sebab kita dah train skill dia dan ajar bentuk&struktur website dental clinic yang convert.\n\nDemo website guna swarm rebuilds. Kemas kan \ud83e\udd23 lepas ni semua demo website kita buat macam ni.",
       "weighted": 172,
       "score": 95.0
@@ -116,28 +116,12 @@
       "likes": 51,
       "comments": 8,
       "shares": 30,
-      "views": 1172,
+      "views": 1174,
       "metric_source": "threads_api",
-      "collected_at": "2026-12-17T19:01:09+00:00",
+      "collected_at": "2026-12-18T19:01:20+00:00",
       "text": "Solusi untuk bisnes owner yang ada masalah nak posting content secara konsisten.\n\nAnother gold dropped. \ud83d\udc47",
       "weighted": 157,
       "score": 94.6
-    },
-    {
-      "id": 3478,
-      "published_at": "2026-12-12T01:09:50+0000",
-      "pillar": "engage",
-      "pillar_source": "label",
-      "format": "story-experience",
-      "likes": 58,
-      "comments": 24,
-      "shares": 13,
-      "views": 2209,
-      "metric_source": "threads_api",
-      "collected_at": "2026-12-17T19:01:09+00:00",
-      "text": "Lepas aku share ni, confirm korang balik ke dots semula. Video semua dots buat, zero usage. Voice over elevenlabs.",
-      "weighted": 145,
-      "score": 94.2
     },
     {
       "id": 3552,
@@ -148,9 +132,9 @@
       "likes": 41,
       "comments": 7,
       "shares": 8,
-      "views": 1733,
+      "views": 1740,
       "metric_source": "threads_api",
-      "collected_at": "2026-12-17T19:01:09+00:00",
+      "collected_at": "2026-12-18T19:01:20+00:00",
       "text": "Ni full setup Ai aku sekarang. 2 komputer, 2 VPS, tapi semua aku control dari phone ja.\n\nAku bagi arahan kat Discord. Hermes yang jalan kat PC rumah ambik arahan tu, buat sendiri atau hantar ke mesin lain.",
       "weighted": 79,
       "score": 89.8
@@ -164,76 +148,12 @@
       "likes": 38,
       "comments": 10,
       "shares": 7,
-      "views": 1116,
+      "views": 1127,
       "metric_source": "threads_api",
-      "collected_at": "2026-12-17T19:01:09+00:00",
+      "collected_at": "2026-12-18T19:01:20+00:00",
       "text": "Okay guys ni verdict aku untuk Astra 6.3.\n1. Edit video talking head video - Opus 5.5\n2. Edit video animasi, ilustrasi - Astra 6.3\n3. Edit video vlog etc - Both boleh buat.\n\nVideo ni guna Astra 6.3. Enjoy.",
       "weighted": 79,
       "score": 89.8
-    },
-    {
-      "id": 3439,
-      "published_at": "2026-12-11T12:48:44+0000",
-      "pillar": "agentic-ai",
-      "pillar_source": "label",
-      "format": "story-experience",
-      "likes": 25,
-      "comments": 21,
-      "shares": 4,
-      "views": 637,
-      "metric_source": "threads_api",
-      "collected_at": "2026-12-17T19:01:09+00:00",
-      "text": "Okay done exploring openbot. Aku dah lenjan kaw2 dah. 3 hari, every task aku run parallel. Satu Hermes satu OpenBot.\n\nAda benda aku tak suka, ada benda yang memang best.\n\nYang aku suka:\n1. Repetitive workflow terus create skills. Mudah dan jimat token usage, hasil pun lagi refine.\n2. Kau boleh guna satu bots untuk reign above all. Senang nak manage setiap bots dan dia boleh tengok bots mana ada is",
-      "weighted": 79,
-      "score": 89.8
-    },
-    {
-      "id": 3444,
-      "published_at": "2026-12-11T08:32:47+0000",
-      "pillar": "agentic-ai",
-      "pillar_source": "label",
-      "format": "story-experience",
-      "likes": 41,
-      "comments": 13,
-      "shares": 3,
-      "views": 1400,
-      "metric_source": "threads_api",
-      "collected_at": "2026-12-17T19:01:09+00:00",
-      "text": "Perkenalkan Team Ai agents aku! Ni lah mereka yang uruskan dari bisnes aku (Ops, finance, crm, marketing, sales) sampai lah ke vibe conding.\n\nNew addition to the team: BoxCompute & OpenBot.\n\nAku boleh buat anything dari phone.",
-      "weighted": 76,
-      "score": 89.4
-    },
-    {
-      "id": 3451,
-      "published_at": "2026-12-11T05:59:13+0000",
-      "pillar": "engage",
-      "pillar_source": "label",
-      "format": "commentary",
-      "likes": 29,
-      "comments": 19,
-      "shares": 3,
-      "views": 1199,
-      "metric_source": "threads_api",
-      "collected_at": "2026-12-17T19:01:09+00:00",
-      "text": "Hi duets. Lets go.",
-      "weighted": 76,
-      "score": 89.4
-    },
-    {
-      "id": 3455,
-      "published_at": "2026-12-11T04:09:43+0000",
-      "pillar": "engage",
-      "pillar_source": "label",
-      "format": "story-experience",
-      "likes": 13,
-      "comments": 20,
-      "shares": 4,
-      "views": 2462,
-      "metric_source": "threads_api",
-      "collected_at": "2026-12-17T19:01:09+00:00",
-      "text": "okay done exploring openbot. Aku dah lenjan kaw2 dah. Ada benda aku tak suka, ada benda yang memang best.",
-      "weighted": 65,
-      "score": 87.8
     },
     {
       "id": 3536,
@@ -244,12 +164,92 @@
       "likes": 37,
       "comments": 8,
       "shares": 0,
-      "views": 2482,
+      "views": 2483,
       "metric_source": "threads_api",
-      "collected_at": "2026-12-17T19:01:09+00:00",
+      "collected_at": "2026-12-18T19:01:20+00:00",
       "text": "Nak buat bisnes banyak pakai mental load. Sebab tu ramai bisnes owner willing invest untuk maid/helper/pa. Betul tak?",
       "weighted": 53,
       "score": 85.5
+    },
+    {
+      "id": 3508,
+      "published_at": "2026-12-13T10:07:07+0000",
+      "pillar": "google-ads-marketing",
+      "pillar_source": "label",
+      "format": "tutorial-howto",
+      "likes": 9,
+      "comments": 22,
+      "shares": 0,
+      "views": 497,
+      "metric_source": "threads_api",
+      "collected_at": "2026-12-18T19:01:20+00:00",
+      "text": "Formula nak buat sales page yang convert\n\nConversion -> right audience + irresistible offering + trust signal.\n\nRight audience dari relentless testing\nIrresistible offering dari perceived value\nTrust signal dari branding, endorsement and testimonial",
+      "weighted": 53,
+      "score": 85.5
+    },
+    {
+      "id": 3500,
+      "published_at": "2026-12-13T12:27:57+0000",
+      "pillar": "engage",
+      "pillar_source": "label",
+      "format": "tutorial-howto",
+      "likes": 28,
+      "comments": 2,
+      "shares": 5,
+      "views": 1107,
+      "metric_source": "threads_api",
+      "collected_at": "2026-12-18T19:01:20+00:00",
+      "text": "Ecomm player kau ambik posting ni, buat checklist. Setiap kali kau stuck ecomm jalan macam kau nak, bukak checklist ni, go thru satu2.",
+      "weighted": 47,
+      "score": 83.9
+    },
+    {
+      "id": 3520,
+      "published_at": "2026-12-13T03:19:10+0000",
+      "pillar": "google-ads-marketing",
+      "pillar_source": "label",
+      "format": "commentary",
+      "likes": 15,
+      "comments": 8,
+      "shares": 4,
+      "views": 398,
+      "metric_source": "threads_api",
+      "collected_at": "2026-12-18T19:01:20+00:00",
+      "text": "Tak tahu 6 benda ni, content engine kau tak jadi. Content kau pun takkan dapat engagement.\n\nAI boleh tolong tulis content hari2. Tapi kalau asas ni takde, kau cuma automate content yang takde arah.",
+      "weighted": 43,
+      "score": 82.7
+    },
+    {
+      "id": 3521,
+      "published_at": "2026-12-13T03:12:26+0000",
+      "pillar": "engage",
+      "pillar_source": "label",
+      "format": "commentary",
+      "likes": 13,
+      "comments": 9,
+      "shares": 4,
+      "views": 522,
+      "metric_source": "threads_api",
+      "collected_at": "2026-12-18T19:01:20+00:00",
+      "text": "Postall.my okay tak? Rasa nak subs lah. Malas nak subs zernio semua. Haha ni local. Banyak akaun nak manage ni.",
+      "weighted": 43,
+      "score": 82.7
+    },
+    {
+      "id": 3651,
+      "published_at": "2026-12-17T14:49:05+0000",
+      "pillar": "google-ads-marketing",
+      "pillar_source": "label",
+      "format": "tutorial-howto",
+      "likes": 2,
+      "comments": 5,
+      "shares": 10,
+      "views": 1107,
+      "metric_source": "threads_api",
+      "collected_at": "2026-12-18T19:01:20+00:00",
+      "text": "Klinik wajib run google ads. Skang Nak setup pun mudah. Rajin sikit boleh setup sendiri pakak Ai.\n\nAku bagi tips ringkas.",
+      "weighted": 42,
+      "score": 82.4
     }
   ],
   "top_30d": [
@@ -262,9 +262,9 @@
       "likes": 495,
       "comments": 20,
       "shares": 139,
-      "views": 21073,
+      "views": 21095,
       "metric_source": "threads_api",
-      "collected_at": "2026-12-17T19:01:09+00:00",
+      "collected_at": "2026-12-18T19:01:20+00:00",
       "text": "Aku tak train model. Aku train AI agent belajar style poster aku. Ni step dia.",
       "weighted": 952,
       "score": 99.1
@@ -278,9 +278,9 @@
       "likes": 580,
       "comments": 34,
       "shares": 124,
-      "views": 29621,
+      "views": 29632,
       "metric_source": "threads_api",
-      "collected_at": "2026-12-17T19:01:09+00:00",
+      "collected_at": "2026-12-18T19:01:20+00:00",
       "text": "Laptop kena on 24/7 sebab Claude Code tengah jalan? Tak perlu.\n\nPindah dia keluar dari laptop.",
       "weighted": 1020,
       "score": 99.1
@@ -294,9 +294,9 @@
       "likes": 497,
       "comments": 29,
       "shares": 25,
-      "views": 34683,
+      "views": 34689,
       "metric_source": "threads_api",
-      "collected_at": "2026-12-17T19:01:09+00:00",
+      "collected_at": "2026-12-18T19:01:20+00:00",
       "text": "aku bocor rahsia, usha chatgpt dots.",
       "weighted": 630,
       "score": 98.6
@@ -326,9 +326,9 @@
       "likes": 221,
       "comments": 14,
       "shares": 77,
-      "views": 5284,
+      "views": 5289,
       "metric_source": "threads_api",
-      "collected_at": "2026-12-17T19:01:09+00:00",
+      "collected_at": "2026-12-18T19:01:20+00:00",
       "text": "Aku nak ajar korang cara pasang Hermes. Cara ni sapa2 pun boleh buat.\n\nDari download, pilih model, setup memory dan sambung apps, sampai pindah ke VPS dan sambung Telegram. Swipe.\n\nBila dah selesa, biar ja dia selesaikan setup yang lain.",
       "weighted": 480,
       "score": 98.2
@@ -358,9 +358,9 @@
       "likes": 210,
       "comments": 14,
       "shares": 67,
-      "views": 13070,
+      "views": 13083,
       "metric_source": "threads_api",
-      "collected_at": "2026-12-17T19:01:09+00:00",
+      "collected_at": "2026-12-18T19:01:20+00:00",
       "text": "Bila kau subs claude pro atau chatGPT Plus. Setup dan explore benda ni dulu.",
       "weighted": 439,
       "score": 98.0
@@ -374,9 +374,9 @@
       "likes": 210,
       "comments": 6,
       "shares": 45,
-      "views": 9007,
+      "views": 9011,
       "metric_source": "threads_api",
-      "collected_at": "2026-12-17T19:01:09+00:00",
+      "collected_at": "2026-12-18T19:01:20+00:00",
       "text": "Orang selalu cakap \"kena ada workflow dulu baru boleh automate\". Masalahnya ramai tak boleh bayang workflow tu macam mana.\n\nJadi jangan bayang. Suruh Claude lukis dulu.",
       "weighted": 357,
       "score": 97.5
@@ -418,8 +418,8 @@
     {
       "type": "pillar-mix",
       "title": "Pillar mix vs target 35/35/30",
-      "body": "google-ads-marketing 10% (target 20%) | agentic-ai 61% (target 70%) | engage 30% (target 10%)",
-      "metric": 636
+      "body": "google-ads-marketing 10% (target 20%) | agentic-ai 60% (target 70%) | engage 30% (target 10%)",
+      "metric": 638
     },
     {
       "type": "pillar-under",
@@ -435,15 +435,15 @@
     },
     {
       "type": "pillar-fix",
-      "title": "Tingkatkan: engage",
-      "body": "engage avg score 45.9 dari 188 posts. Jangan buang pillar ni. Tukar angle: situasi sebenar -> implikasi jelas -> baru benda teknikal. Jangan start dengan jargon.",
-      "metric": 45.9
+      "title": "Tingkatkan: google-ads-marketing",
+      "body": "google-ads-marketing avg score 44.7 dari 65 posts. Jangan buang pillar ni. Tukar angle: situasi sebenar -> implikasi jelas -> baru benda teknikal. Jangan start dengan jargon.",
+      "metric": 44.7
     },
     {
       "type": "top-pillar-week",
       "title": "Pillar terbaik minggu ni: google-ads-marketing",
-      "body": "google-ads-marketing avg score 46.7 dari 26 posts. Kekalkan bentuk ni.",
-      "metric": 46.7
+      "body": "google-ads-marketing avg score 42.4 dari 28 posts. Kekalkan bentuk ni.",
+      "metric": 42.4
     }
   ]
 }
