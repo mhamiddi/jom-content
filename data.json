@@ -1,86 +1,86 @@
 {
-  "generated_at": "2026-12-28T01:45:07.580601+00:00",
-  "median_weighted_30d": 8.0,
-  "median_views_30d": 281.5,
+  "generated_at": "2026-12-29T01:45:07.808173+00:00",
+  "median_weighted_30d": 7,
+  "median_views_30d": 285,
   "weekly": {
     "google-ads-marketing": {
       "posts": 7,
-      "inter": 14,
-      "shares": 5,
-      "views": 1906,
-      "avg_score": 22.6,
-      "avg_inter": 2.0
-    },
-    "engage": {
-      "posts": 29,
-      "inter": 157,
-      "shares": 5,
-      "views": 12202,
-      "avg_score": 40.3,
-      "avg_inter": 5.4
+      "inter": 26,
+      "shares": 7,
+      "views": 2505,
+      "avg_score": 33.9,
+      "avg_inter": 3.7
     },
     "agentic-ai": {
-      "posts": 44,
-      "inter": 294,
-      "shares": 75,
-      "views": 24462,
-      "avg_score": 42.7,
-      "avg_inter": 6.7
+      "posts": 39,
+      "inter": 280,
+      "shares": 68,
+      "views": 22844,
+      "avg_score": 44.4,
+      "avg_inter": 7.2
+    },
+    "engage": {
+      "posts": 27,
+      "inter": 136,
+      "shares": 5,
+      "views": 11491,
+      "avg_score": 38.7,
+      "avg_inter": 5.0
     }
   },
   "monthly": {
     "google-ads-marketing": {
-      "posts": 53,
-      "inter": 624,
-      "shares": 85,
-      "views": 23068,
-      "avg_score": 45.3,
+      "posts": 54,
+      "inter": 636,
+      "shares": 87,
+      "views": 23912,
+      "avg_score": 47.8,
       "avg_inter": 11.8
     },
-    "engage": {
-      "posts": 181,
-      "inter": 1669,
-      "shares": 94,
-      "views": 80422,
-      "avg_score": 44.1,
-      "avg_inter": 9.2
-    },
     "agentic-ai": {
-      "posts": 312,
-      "inter": 6098,
-      "shares": 878,
-      "views": 273050,
-      "avg_score": 46.6,
-      "avg_inter": 19.5
+      "posts": 304,
+      "inter": 5840,
+      "shares": 839,
+      "views": 265645,
+      "avg_score": 49.1,
+      "avg_inter": 19.2
+    },
+    "engage": {
+      "posts": 175,
+      "inter": 1557,
+      "shares": 93,
+      "views": 77971,
+      "avg_score": 44.8,
+      "avg_inter": 8.9
     }
   },
   "pillars": [
     {
       "pillar": "google-ads-marketing",
-      "posts": 53,
+      "posts": 54,
       "pct": 10,
       "target": 20,
       "gap": -10,
-      "avg_score": 45.3,
+      "avg_score": 47.8,
       "avg_inter": 11.8
     },
     {
       "pillar": "agentic-ai",
-      "posts": 312,
+      "posts": 304,
       "pct": 57,
       "target": 70,
       "gap": -13,
-      "avg_score": 46.6,
-      "avg_inter": 19.5
+      "avg_score": 49.1,
+      "avg_inter": 19.2
     },
     {
       "pillar": "engage",
-      "posts": 181,
+      "posts": 175,
       "pct": 33,
       "target": 10,
       "gap": 23,
-      "avg_score": 44.1,
-      "avg_inter": 9.2
+      "avg_score": 44.8,
+      "avg_inter": 8.9
     }
   ],
   "pillar_targets": {
@@ -88,8 +88,8 @@
     "google-ads-marketing": 0.2,
     "engage": 0.1
   },
-  "posts_7d": 80,
-  "posts_30d": 546,
+  "posts_7d": 73,
+  "posts_30d": 533,
   "top_7d": [
     {
       "id": 3809,
@@ -100,12 +100,12 @@
       "likes": 10,
       "comments": 33,
       "shares": 20,
-      "views": 5409,
+      "views": 5415,
       "metric_source": "threads_api",
-      "collected_at": "2026-12-27T19:00:10+00:00",
+      "collected_at": "2026-12-28T19:00:11+00:00",
       "text": "4 benda ni ja dah cukup untuk aku buat more than RM30K sales per month..\n\nVibe code | Personal Ai assistant | Business | Closing",
       "weighted": 136,
-      "score": 94.4
+      "score": 95.1
     },
     {
       "id": 3834,
@@ -115,13 +115,13 @@
       "format": "story-experience",
       "likes": 7,
       "comments": 24,
-      "shares": 4,
-      "views": 1484,
+      "shares": 5,
+      "views": 1581,
       "metric_source": "threads_api",
-      "collected_at": "2026-12-27T19:00:10+00:00",
+      "collected_at": "2026-12-28T19:00:11+00:00",
       "text": "Stack Ai aku untuk 2027. Semua aku control dari iPad & phone ja.\n\n- Hermes: otak semua kerja\n- ChatGPT Pro: generate gambar & audit code\n- Claude Max: edit video guna Claude Code\n- DeepSeek API: model murah, top up ikut guna\n- T3 Code: vibe coding\n- Grok Bot: cari idea, sebab fomo jugak \ud83d\ude02",
-      "weighted": 67,
-      "score": 89.3
+      "weighted": 70,
+      "score": 90.9
     },
     {
       "id": 3784,
@@ -132,12 +132,12 @@
       "likes": 4,
       "comments": 10,
       "shares": 8,
-      "views": 976,
+      "views": 983,
       "metric_source": "threads_api",
-      "collected_at": "2026-12-27T19:00:10+00:00",
+      "collected_at": "2026-12-28T19:00:11+00:00",
       "text": "Dengar nasihat aku ni, kalau kau guna Hermes, custom PWA ja Hermes chat kau tu. best decision ever. Tanya @zakwan77__ kalau tak caya.\n\nHasil racun konsisten, ramai dah gen walafomo yang buat jugak haha. Dapat token usage extra kan, masa ni lah nak lenjan.\n\nOpus5.6 Ultracode!!",
       "weighted": 48,
-      "score": 85.7
+      "score": 87.3
     },
     {
       "id": 3812,
@@ -148,28 +148,28 @@
       "likes": 2,
       "comments": 8,
       "shares": 9,
-      "views": 2106,
+      "views": 2111,
       "metric_source": "threads_api",
-      "collected_at": "2026-12-27T19:00:10+00:00",
+      "collected_at": "2026-12-28T19:00:11+00:00",
       "text": "Korang menjual servis ke produk ke, wajib baca dotcom secrect. Chapter 1 pun dah cukup untuk buat korang approach bisnes korang berbeza.\n\nLangkah 1 -> Tahu dengan jelas siapa ideal pembeli korang. Ramai orang tak tahu pun siapa ideal pembeli dia.\n\nSebab tu bila orang offer buat website Rm150 dia bising cakap bunuh harga market lah, tak sustain lah. Korang bising sebab tak tahu siapa ideal pembeli ",
       "weighted": 45,
-      "score": 84.9
+      "score": 86.5
     },
     {
-      "id": 3750,
-      "published_at": "2026-12-21T08:02:53+0000",
+      "id": 3859,
+      "published_at": "2026-12-28T05:37:16+0000",
       "pillar": "agentic-ai",
       "pillar_source": "label",
-      "format": "tutorial-howto",
-      "likes": 1,
-      "comments": 8,
-      "shares": 9,
-      "views": 838,
+      "format": "comparison",
+      "likes": 0,
+      "comments": 13,
+      "shares": 6,
+      "views": 570,
       "metric_source": "threads_api",
-      "collected_at": "2026-12-27T19:00:10+00:00",
-      "text": "Fasa awal bila kau start dgn Ai kau akan stuck dekat connection/tool/plugins.\n\n\"Macam mana nak sambung Meta ads ke ai agent?\" \"Macam mana nak autopost?\" So aku akan list semua kat sini.",
+      "collected_at": "2026-12-28T19:00:11+00:00",
+      "text": "Tak tahu siapa ideal pembeli kau? Tak payah teka. Jawapan dia ada dalam WhatsApp kau.\n\nSuruh Ai banding 10 chat yang jadi beli dgn 10 chat yang senyap. Yang senyap tu penting, kat situ kau nampak orang hilang kat mana.",
       "weighted": 44,
-      "score": 84.6
+      "score": 86.3
     },
     {
       "id": 3847,
@@ -180,12 +180,12 @@
       "likes": 0,
       "comments": 18,
       "shares": 2,
-      "views": 508,
+      "views": 610,
       "metric_source": "threads_api",
-      "collected_at": "2026-12-27T19:00:10+00:00",
+      "collected_at": "2026-12-28T19:00:11+00:00",
       "text": "Thanks guys sebab sudi join Komuniti Telegram aku. Kat sini tempat compile semua sharing aku ja. Dan ada group discussion diorang boleh tanya apa2 diorang nak tahu. Jangan expect lebih, tapi kalau korang tahu mcm mana aku layan soalan orang, korang tahu aku x gatekeep.",
       "weighted": 42,
-      "score": 84.0
+      "score": 85.7
     },
     {
       "id": 3764,
@@ -196,12 +196,12 @@
       "likes": 0,
       "comments": 17,
       "shares": 1,
-      "views": 406,
+      "views": 408,
       "metric_source": "threads_api",
-      "collected_at": "2026-12-27T19:00:10+00:00",
+      "collected_at": "2026-12-28T19:00:11+00:00",
       "text": "Jom revision balik. Cuba teka ni buku apa\u2026",
       "weighted": 37,
-      "score": 82.2
+      "score": 84.1
     },
     {
       "id": 3806,
@@ -212,12 +212,28 @@
       "likes": 0,
       "comments": 17,
       "shares": 0,
-      "views": 713,
+      "views": 716,
       "metric_source": "threads_api",
-      "collected_at": "2026-12-27T19:00:10+00:00",
+      "collected_at": "2026-12-28T19:00:11+00:00",
       "text": "Apa rahsia pasaraya ni tak putus orang 24jam?",
       "weighted": 34,
-      "score": 81.0
+      "score": 82.9
+    },
+    {
+      "id": 3849,
+      "published_at": "2026-12-26T23:23:55+0000",
+      "pillar": "agentic-ai",
+      "pillar_source": "label",
+      "format": "story-experience",
+      "likes": 1,
+      "comments": 15,
+      "shares": 0,
+      "views": 313,
+      "metric_source": "threads_api",
+      "collected_at": "2026-12-28T19:00:11+00:00",
+      "text": "Maybe aku akan extend stay dekat KL. kuantan tengah banjir pulak, cuaca pun tak okay.\n\nSo anyone nak lepak Ai roger ja. Mana tahu korang balik dengan something. Aku tak rugi apa2 pun memang nak share ja \ud83e\udd23\n\nTapi time aku free jelah. In shaa allah dalam 8 bulan aku guna Agentic Ai Agents ni adalah input sikit yg mungkin bermanfaat.",
+      "weighted": 31,
+      "score": 81.6
     },
     {
       "id": 3773,
@@ -228,28 +244,12 @@
       "likes": 0,
       "comments": 15,
       "shares": 0,
-      "views": 564,
+      "views": 567,
       "metric_source": "threads_api",
-      "collected_at": "2026-12-27T19:00:10+00:00",
+      "collected_at": "2026-12-28T19:00:11+00:00",
       "text": "Aku suruh opus5.6 redesign Hermes Chat aku. Extra High. Theme Odin Lightning.",
       "weighted": 30,
-      "score": 78.9
-    },
-    {
-      "id": 3828,
-      "published_at": "2026-12-25T02:48:35+0000",
-      "pillar": "engage",
-      "pillar_source": "label",
-      "format": "story-experience",
-      "likes": 0,
-      "comments": 13,
-      "shares": 0,
-      "views": 1212,
-      "metric_source": "threads_api",
-      "collected_at": "2026-12-27T19:00:10+00:00",
-      "text": "Kalau bisnes dapat RM100K hari ni, apa benda pertama yang kau nak buat dulu dengan duit tu? Wajib spend.",
-      "weighted": 26,
-      "score": 76.5
+      "score": 81.1
     }
   ],
   "top_30d": [
@@ -262,12 +262,12 @@
       "likes": 495,
       "comments": 20,
       "shares": 140,
-      "views": 21240,
+      "views": 21261,
       "metric_source": "threads_api",
-      "collected_at": "2026-12-27T19:00:10+00:00",
+      "collected_at": "2026-12-28T19:00:11+00:00",
       "text": "Aku tak train model. Aku train AI agent belajar style poster aku. Ni step dia.",
       "weighted": 955,
-      "score": 99.2
+      "score": 99.3
     },
     {
       "id": 3247,
@@ -283,7 +283,7 @@
       "collected_at": "2026-12-27T19:00:10+00:00",
       "text": "Laptop kena on 24/7 sebab Claude Code tengah jalan? Tak perlu.\n\nPindah dia keluar dari laptop.",
       "weighted": 1020,
-      "score": 99.2
+      "score": 99.3
     },
     {
       "id": 3334,
@@ -294,12 +294,12 @@
       "likes": 497,
       "comments": 29,
       "shares": 25,
-      "views": 34735,
+      "views": 34740,
       "metric_source": "threads_api",
-      "collected_at": "2026-12-27T19:00:10+00:00",
+      "collected_at": "2026-12-28T19:00:11+00:00",
       "text": "aku bocor rahsia, usha chatgpt dots.",
       "weighted": 630,
-      "score": 98.7
+      "score": 98.9
     },
     {
       "id": 3136,
@@ -315,7 +315,7 @@
       "collected_at": "2026-12-21T19:00:34+00:00",
       "text": "Aku nak ajar korang cara pasang Hermes. Cara ni sapa2 pun boleh buat.\n\nDari download, pilih model, setup memory dan sambung apps, sampai pindah ke VPS dan sambung Telegram. Swipe.\n\nBila dah selesa, biar ja dia selesaikan setup yang lain.",
       "weighted": 480,
-      "score": 98.4
+      "score": 98.6
     },
     {
       "id": 3301,
@@ -326,12 +326,12 @@
       "likes": 210,
       "comments": 14,
       "shares": 67,
-      "views": 13187,
+      "views": 13195,
       "metric_source": "threads_api",
-      "collected_at": "2026-12-27T19:00:10+00:00",
+      "collected_at": "2026-12-28T19:00:11+00:00",
       "text": "Bila kau subs claude pro atau chatGPT Plus. Setup dan explore benda ni dulu.",
       "weighted": 439,
-      "score": 98.2
+      "score": 98.4
     },
     {
       "id": 3184,
@@ -347,7 +347,7 @@
       "collected_at": "2026-12-23T19:00:59+00:00",
       "text": "Orang selalu cakap \"kena ada workflow dulu baru boleh automate\". Masalahnya ramai tak boleh bayang workflow tu macam mana.\n\nJadi jangan bayang. Suruh Claude lukis dulu.",
       "weighted": 357,
-      "score": 97.8
+      "score": 98.1
     },
     {
       "id": 3374,
@@ -358,12 +358,12 @@
       "likes": 178,
       "comments": 12,
       "shares": 29,
-      "views": 7690,
+      "views": 7705,
       "metric_source": "threads_api",
-      "collected_at": "2026-12-27T19:00:10+00:00",
+      "collected_at": "2026-12-28T19:00:11+00:00",
       "text": "Untuk anyone yang tak boleh afford threads engine atau takda akses claude pro/chatgpt plus.\n\nAku ajar cara power dan free.",
       "weighted": 289,
-      "score": 97.3
+      "score": 97.6
     },
     {
       "id": 3346,
@@ -374,28 +374,12 @@
       "likes": 143,
       "comments": 10,
       "shares": 36,
-      "views": 3745,
+      "views": 3746,
       "metric_source": "threads_api",
-      "collected_at": "2026-12-27T19:00:10+00:00",
+      "collected_at": "2026-12-28T19:00:11+00:00",
       "text": "Nah lagi satu gold aku drop. Aku dah explore, test dan aku dah setup tiktok khas untuk post video yg dots chatgpt buat.\n\nBanyak betul gold aku drop hari ni \ud83d\ude0c",
       "weighted": 271,
-      "score": 97.1
-    },
-    {
-      "id": 3120,
-      "published_at": "2026-11-28T05:36:58+0000",
-      "pillar": "agentic-ai",
-      "pillar_source": "label",
-      "format": "tutorial-howto",
-      "likes": 108,
-      "comments": 11,
-      "shares": 40,
-      "views": 3065,
-      "metric_source": "threads_api",
-      "collected_at": "2026-12-18T19:01:20+00:00",
-      "text": "Meh aku ajar cara bina Threads engine sendiri guna Hermes.\n\nFlow dia dari pasang Hermes, belajar tone dari content bank, cari topik ikut pillars, sampai analyse dan ulang. Swipe.\n\nSetup senang, train susah. Nak convert sales, output kena refine.",
-      "weighted": 250,
-      "score": 96.9
+      "score": 97.5
     },
     {
       "id": 3522,
@@ -408,10 +392,26 @@
       "shares": 18,
       "views": 2046,
       "metric_source": "threads_api",
-      "collected_at": "2026-12-27T19:00:10+00:00",
+      "collected_at": "2026-12-28T19:00:11+00:00",
       "text": "Ni contoh website yang Hermes buat. Ofkos dia boleh buat mcm ni sebab kita dah train skill dia dan ajar bentuk&struktur website dental clinic yang convert.\n\nDemo website guna swarm rebuilds. Kemas kan \ud83e\udd23 lepas ni semua demo website kita buat macam ni.",
       "weighted": 172,
-      "score": 95.6
+      "score": 96.1
+    },
+    {
+      "id": 3512,
+      "published_at": "2026-12-13T07:15:26+0000",
+      "pillar": "google-ads-marketing",
+      "pillar_source": "label",
+      "format": "tutorial-howto",
+      "likes": 51,
+      "comments": 8,
+      "shares": 30,
+      "views": 1195,
+      "metric_source": "threads_api",
+      "collected_at": "2026-12-28T19:00:11+00:00",
+      "text": "Solusi untuk bisnes owner yang ada masalah nak posting content secara konsisten.\n\nAnother gold dropped. \ud83d\udc47",
+      "weighted": 157,
+      "score": 95.7
     }
   ],
   "recommendations": [
@@ -419,7 +419,7 @@
       "type": "pillar-mix",
       "title": "Pillar mix vs target 35/35/30",
       "body": "google-ads-marketing 10% (target 20%) | agentic-ai 57% (target 70%) | engage 33% (target 10%)",
-      "metric": 546
+      "metric": 533
     },
     {
       "type": "pillar-under",
@@ -436,14 +436,14 @@
     {
       "type": "pillar-fix",
       "title": "Tingkatkan: engage",
-      "body": "engage avg score 44.1 dari 181 posts. Jangan buang pillar ni. Tukar angle: situasi sebenar -> implikasi jelas -> baru benda teknikal. Jangan start dengan jargon.",
-      "metric": 44.1
+      "body": "engage avg score 44.8 dari 175 posts. Jangan buang pillar ni. Tukar angle: situasi sebenar -> implikasi jelas -> baru benda teknikal. Jangan start dengan jargon.",
+      "metric": 44.8
     },
     {
       "type": "top-pillar-week",
       "title": "Pillar terbaik minggu ni: agentic-ai",
-      "body": "agentic-ai avg score 42.7 dari 44 posts. Kekalkan bentuk ni.",
-      "metric": 42.7
+      "body": "agentic-ai avg score 44.4 dari 39 posts. Kekalkan bentuk ni.",
+      "metric": 44.4
     }
   ]
 }
